@@ -1,0 +1,1265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Basics for Beginners</title>
+<meta name="description" content="100 AI and agentic AI terms, each explained with an interactive demonstration.">
+<meta name="theme-color" content="#FFFFFF">
+<style>/*__FONTS__*/</style>
+<style>
+:root{
+  --blue:#1A73E8; --blue-700:#1967D2; --blue-50:#E8F0FE; --blue-100:#D2E3FC;
+  --green:#188038; --green-50:#E6F4EA;
+  --red:#D93025; --red-50:#FCE8E6;
+  --amber:#B06000; --amber-dot:#F9AB00; --amber-50:#FEF7E0;
+  --text:#202124; --text-2:#5F6368; --text-3:#70757A;
+  --border:#DADCE0; --hair:#E8EAED;
+  --bg:#FFFFFF; --surface-2:#F8F9FA; --surface-3:#F1F3F4;
+  --r:8px; --r-lg:16px;
+  --shadow-1:0 1px 2px rgba(60,64,67,.12),0 1px 3px 1px rgba(60,64,67,.08);
+  --shadow-2:0 4px 8px 3px rgba(60,64,67,.10),0 1px 3px rgba(60,64,67,.18);
+  --ease:cubic-bezier(.2,0,0,1);
+  --font:Roboto,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+  --mono:"Roboto Mono",ui-monospace,Consolas,monospace;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.5 var(--font);-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+svg.i{width:20px;height:20px;fill:currentColor;flex:none}
+
+/* ---------- Top bar ---------- */
+.top{position:fixed;top:0;left:0;right:0;z-index:20;background:#fff;transition:box-shadow .2s,transform .28s var(--ease);will-change:transform}
+.top.scrolled{box-shadow:0 1px 0 var(--hair)}
+.top-in{max-width:1080px;margin:0 auto;padding:12px 16px 8px}
+.brand{display:flex;align-items:center;gap:8px;margin:0 0 12px 4px;min-height:40px}
+.brand > div{display:flex;flex-direction:column;line-height:1.25}
+.brand b{font-weight:500;font-size:18px;letter-spacing:-.01em}
+.brand > div span{color:var(--text-2);font-size:13px}
+.search{display:flex;align-items:center;gap:12px;height:48px;padding:0 8px 0 16px;border-radius:24px;background:var(--bg);box-shadow:var(--shadow-1);transition:box-shadow .2s}
+.search:focus-within{box-shadow:var(--shadow-2)}
+.search svg{color:var(--text-2)}
+.search input{flex:1;min-width:0;border:0;outline:0;background:none;font-size:16px;height:100%}
+.search input::placeholder{color:var(--text-3)}
+.search input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+.search .clear{border:0;background:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--text-2)}
+.search .clear:hover{background:var(--surface-3)}
+.search kbd{font:500 12px var(--mono);color:var(--text-3);border:1px solid var(--border);border-radius:4px;padding:1px 6px;margin-right:8px}
+@media (hover:none){.search kbd{display:none}}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 40px 4px 4px;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-mask-image:linear-gradient(to right,#000 82%,transparent);mask-image:linear-gradient(to right,#000 82%,transparent)}
+.chips::-webkit-scrollbar{display:none}
+.fchip{flex:none;scroll-snap-align:start;border:1px solid var(--border);background:var(--bg);border-radius:8px;height:36px;padding:0 14px;font-size:14px;font-weight:500;color:var(--text-2);display:inline-flex;align-items:center;gap:6px;transition:background .15s,border-color .15s,color .15s}
+.fchip:hover{background:var(--surface-2)}
+.fchip[aria-pressed="true"]{background:var(--blue-50);border-color:var(--blue-50);color:var(--blue-700)}
+.fchip .n{font-weight:400;color:inherit;opacity:.75}
+
+/* ---------- Feed ---------- */
+main{max-width:1080px;margin:0 auto;padding:8px 16px 64px}
+.count{color:var(--text-2);font-size:13px;margin:8px 4px 4px}
+.count:empty{display:none}
+.feed{display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:900px){.feed{grid-template-columns:1fr 1fr;gap:16px}}
+.sec-h{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;margin:28px 4px 4px}
+.sec-h:first-child{margin-top:8px}
+.sec-h h2{margin:0;font-size:20px;font-weight:500;letter-spacing:-.01em}
+.sec-h span{color:var(--text-2);font-size:13px}
+.card{display:flex;gap:16px;align-items:flex-start;padding:16px;border:1px solid var(--hair);border-radius:var(--r-lg);background:var(--bg);transition:box-shadow .2s var(--ease),border-color .2s,transform .2s var(--ease)}
+.card:hover{box-shadow:var(--shadow-1);border-color:transparent}
+.card:active{transform:scale(.99)}
+.card-body{flex:1;min-width:0}
+.card h3{margin:0 0 2px;font-size:16px;line-height:1.3;font-weight:500;letter-spacing:-.005em}
+.card p{margin:0;color:var(--text-2);font-size:13px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card:not(.big){padding:14px 16px}
+.brand .h1{font:inherit;margin:0;font-weight:700}
+.vz-cap{margin:8px 2px 0;font-size:14px;line-height:1.4;color:var(--text);font-weight:500;opacity:0;transition:opacity .3s}
+.vz.done + .vz-cap{opacity:1}
+.big + .vz-cap{margin:-8px 2px 12px;font-size:15px}
+.vz-ctl{display:flex;gap:8px;margin:0 0 16px}
+.vz-ctl button{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 14px;border:1px solid var(--border);border-radius:20px;background:#fff;font:500 14px Roboto,system-ui,sans-serif;color:var(--blue-700);cursor:pointer}
+.vz-ctl button:hover{background:var(--surface-2)}
+.vz-ctl svg{width:18px;height:18px;fill:currentColor}
+.acro{font-size:14px;color:var(--text-2);margin:-14px 0 16px}
+.cmp{margin-top:16px;border:1px solid var(--border);border-radius:var(--r);padding:12px 16px}
+.cmp p{margin:0;font-size:15px;line-height:1.5}
+.cmp b{font-weight:500}
+.cmp a{color:var(--blue-700);font-weight:500}
+.ess-bar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:4px 0 12px;padding:12px 16px;border-radius:var(--r);background:var(--blue-50);font-size:14px;line-height:1.45;color:var(--text)}
+.ess-bar button{border:0;background:none;color:var(--blue-700);font:500 14px Roboto,system-ui,sans-serif;cursor:pointer;padding:6px 0}
+.ess-n{display:inline-block;min-width:22px;height:22px;border-radius:11px;background:var(--blue);color:#fff;font:500 12px/22px Roboto,system-ui,sans-serif;text-align:center;margin-right:8px;vertical-align:2px}
+.vz{margin-top:10px;border-radius:10px;background:var(--surface-2);overflow:hidden}
+.vz svg{display:block;width:100%;height:auto}
+.vz{position:relative}
+.replay{position:absolute;right:6px;bottom:6px;width:32px;height:32px;border-radius:50%;border:0;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%235F6368' d='M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8'/%3E%3C/svg%3E") center/16px no-repeat;box-shadow:var(--shadow-1);opacity:0;pointer-events:none;transition:opacity .25s;cursor:pointer}
+.vz.done .replay{opacity:1;pointer-events:auto}
+.vz.big .replay{display:none}
+.more{display:flex;align-items:center;justify-content:flex-end;gap:2px;margin-top:10px;font-size:14px;font-weight:500;color:var(--blue-700)}
+.more svg{width:18px;height:18px;fill:currentColor;transition:transform .2s var(--ease)}
+.card:hover .more svg,.card:focus-visible .more svg{transform:translateX(3px)}
+.card{cursor:pointer}
+.vz.big{margin:0 0 16px;border-radius:var(--r-lg)}
+.card .meta{margin-top:10px;color:var(--text-3);font-size:12px;display:flex;align-items:center;gap:6px}
+.card .dot{width:6px;height:6px;border-radius:50%;flex:none}
+.card mark,.sheet mark.hl{background:#FEEFC3;color:inherit;border-radius:2px}
+.tile{flex:none;width:72px;height:72px;border-radius:12px;background:var(--surface-2);display:grid;place-items:center;font:500 18px var(--mono);color:var(--text-2);position:relative;overflow:hidden}
+.tile::after{content:"";position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--c)}
+.card.big{flex-direction:column;padding:0;overflow:hidden;gap:0}
+.card.big .thumb{width:100%;aspect-ratio:2/1;position:relative;background:var(--blue-50)}
+.card.big .thumb > svg{width:100%;height:100%;display:block}
+.card.big .card-body{padding:16px}
+.badge{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.94);color:var(--blue-700);font-size:12px;font-weight:500;border-radius:12px;padding:4px 10px 4px 6px;box-shadow:var(--shadow-1)}
+.badge svg{width:16px;height:16px}
+.card.big h3{font-size:20px}
+.kicker{font-size:12px;color:var(--text-2);margin-bottom:4px;display:flex;align-items:center;gap:6px;letter-spacing:.01em}
+@media (min-width:900px){
+  .card.big{grid-column:1/-1;flex-direction:row}
+  .card.big .thumb{width:48%;aspect-ratio:auto;min-height:220px}
+  .card.big .card-body{padding:28px 28px 24px;align-self:center}
+  .card.big h3{font-size:24px}
+  .card.big p{-webkit-line-clamp:3;font-size:15px}
+}
+.empty{grid-column:1/-1;text-align:center;color:var(--text-2);padding:48px 16px}
+.foot{color:var(--text-3);font-size:12px;text-align:center;margin-top:16px}
+.me{margin-left:auto;flex:none;display:flex;align-items:center;gap:10px;padding:3px 3px 3px 14px;border-radius:24px;border:1px solid var(--hair);transition:background .15s,box-shadow .15s}
+.me:hover{background:var(--surface-2);box-shadow:var(--shadow-1)}
+.me-name{display:flex;flex-direction:column;align-items:flex-end;font-size:13px;font-weight:500;line-height:1.2;color:var(--text)}
+.me-name small{font-size:11px;font-weight:400;color:var(--text-2);letter-spacing:.01em}
+.av{flex:none;width:34px;height:34px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--blue);color:#fff;font:500 13px var(--font);box-shadow:0 0 0 2px #fff,0 0 0 3px var(--hair)}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.av.lg{width:72px;height:72px;font-size:24px;box-shadow:0 0 0 4px #fff,0 0 0 5px var(--blue-100)}
+@media (max-width:480px){.me{padding:0;border:0;gap:8px}.me:hover{box-shadow:none;background:none}.me-name{font-size:12.5px}.me-name small{font-size:11px}.av{width:36px;height:36px}.brand b{font-size:16px}.brand > div span{font-size:12px}}
+.author{margin:56px auto 0;max-width:560px;border:1px solid var(--hair);border-radius:var(--r-lg);padding:24px;display:flex;gap:18px;align-items:center;background:linear-gradient(180deg,#fff, var(--surface-2))}
+.author .ow{font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)}
+.author h2{margin:2px 0 2px;font-size:20px;font-weight:500;letter-spacing:-.01em}
+.author p{margin:0 0 12px;color:var(--text-2);font-size:14px}
+.li{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 16px 0 12px;border-radius:18px;background:#0A66C2;color:#fff;font-size:14px;font-weight:500;transition:background .15s,box-shadow .15s}
+.li:hover{background:#004182;box-shadow:var(--shadow-1)}
+.li svg{width:18px;height:18px;fill:#fff}
+@media (max-width:480px){.author{flex-direction:column;text-align:center;padding:24px 20px}.brand .by{display:none}}
+.credit{margin-top:32px;padding-top:16px;border-top:1px solid var(--hair);font-size:13px;color:var(--text-2);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.credit a{color:var(--blue-700);font-weight:500}
+
+/* ---------- Detail sheet ---------- */
+.scrim{position:fixed;inset:0;background:rgba(32,33,36,.42);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s,visibility .25s;z-index:40}
+.sheet-open .scrim{visibility:visible;pointer-events:auto}
+.sheet{position:fixed;z-index:41;inset:0;background:var(--bg);display:flex;flex-direction:column;transform:translateY(100%);transition:transform .32s var(--ease);visibility:hidden}
+.sheet-open .scrim{opacity:1}
+.sheet-open .sheet{transform:none;visibility:visible}
+@media (min-width:760px){
+  .sheet{inset:3vh auto 3vh 50%;width:min(920px,94vw);border-radius:var(--r-lg);box-shadow:0 24px 48px rgba(32,33,36,.24);transform:translate(-50%,24px) scale(.98);opacity:0;transition:transform .28s var(--ease),opacity .2s}
+  .sheet-open .sheet{transform:translate(-50%,0);opacity:1}
+}
+.sheet-bar{display:flex;align-items:center;gap:4px;padding:8px;padding-top:max(8px,env(safe-area-inset-top));border-bottom:1px solid var(--hair);flex:none}
+.ibtn{width:40px;height:40px;border:0;background:none;border-radius:50%;display:grid;place-items:center;color:var(--text-2)}
+.ibtn:hover{background:var(--surface-3)}
+.ibtn:disabled{opacity:.35;cursor:default;background:none}
+.pos{font:500 13px var(--mono);color:var(--text-2);margin-left:4px}
+.spacer{flex:1}
+.sheet-scroll{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.sheet article{max-width:760px;margin:0 auto;padding:20px 16px calc(40px + env(safe-area-inset-bottom))}
+@media (min-width:760px){.sheet article{padding:28px 40px 48px}}
+.sheet h2{margin:4px 0 8px;font-size:28px;line-height:1.2;font-weight:500;letter-spacing:-.015em}
+@media (min-width:760px){.sheet h2{font-size:34px}}
+.lead{font-size:18px;line-height:1.5;color:var(--text);margin:0 0 20px}
+.sheet h3{font-size:14px;font-weight:500;color:var(--text-2);text-transform:uppercase;letter-spacing:.06em;margin:32px 0 8px}
+.sheet p.body{margin:0;color:var(--text);font-size:16px}
+.notice{margin:12px 0 0;font-size:14px;color:var(--text-2);line-height:1.5}
+.why{margin-top:20px;border-left:3px solid var(--blue);background:var(--blue-50);border-radius:0 var(--r) var(--r) 0;padding:12px 16px}
+.why p{margin:0;font-size:15px;line-height:1.5;color:var(--text)}
+.why p + p{margin-top:8px}
+.why b{font-weight:500;color:var(--blue-700)}
+.notice b{color:var(--text);font-weight:500}
+.tag{display:inline-flex;align-items:center;height:24px;padding:0 10px;border-radius:12px;font-size:12px;font-weight:500;background:var(--surface-3);color:var(--text-2)}
+.tag.blue{background:var(--blue-50);color:var(--blue-700)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.rel{display:flex;flex-wrap:wrap;gap:8px}
+.rel a{border:1px solid var(--border);border-radius:8px;padding:6px 12px;font-size:14px;color:var(--text);display:inline-flex;gap:6px;align-items:center}
+.rel a:hover{background:var(--surface-2)}
+.rel a .n{font:12px var(--mono);color:var(--text-3)}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:40px}
+.pager a{border:1px solid var(--hair);border-radius:var(--r-lg);padding:12px 16px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.pager a:hover{background:var(--surface-2)}
+.pager a span{font-size:12px;color:var(--text-2)}
+.pager a b{font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pager a.next{text-align:right}
+
+/* ---------- Stage + shared demo parts ---------- */
+.doc-wrap > summary{cursor:pointer;list-style:none;padding:10px 12px;border:1px solid var(--border);border-radius:var(--r);background:#fff;font-size:14px;font-weight:500;color:var(--blue-700)}
+.doc-wrap > summary::-webkit-details-marker{display:none}
+.doc-wrap[open] > summary{margin-bottom:8px}
+.st-mini{color:var(--text-2);font-weight:400}
+.nn-k{display:inline-block;min-width:18px;height:18px;border-radius:9px;background:#fff;border:1.5px solid var(--text-2);font:500 11px/15px Roboto,system-ui,sans-serif;text-align:center;margin-right:6px}
+.demo-hint{margin:10px 0 8px;font-size:14px;line-height:1.45;color:var(--text-2)}
+details.t-panel > summary{cursor:pointer;list-style:none}
+details.t-panel > summary::-webkit-details-marker{display:none}
+details.t-panel > summary b::after{content:" \25BE";color:var(--text-3)}
+.stage{position:relative;container-type:inline-size;border:1px solid var(--hair);border-radius:var(--r-lg);background:var(--surface-2);padding:16px}
+@media (min-width:760px){.stage{padding:20px}}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:14px}
+.btn{height:36px;border-radius:18px;border:1px solid var(--border);background:var(--bg);padding:0 16px 0 12px;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;color:var(--blue-700);transition:background .15s,box-shadow .15s}
+.btn:hover{background:var(--blue-50)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary:hover{background:var(--blue-700);box-shadow:var(--shadow-1)}
+.btn.danger{color:var(--red)}
+.btn.danger:hover{background:var(--red-50)}
+.btn:disabled{opacity:.4;cursor:default;background:var(--bg);box-shadow:none}
+.btn.primary:disabled{background:var(--blue)}
+.btn svg{width:18px;height:18px}
+.btn.noicon{padding:0 16px}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:18px;overflow:hidden;background:var(--bg)}
+.seg button{border:0;background:none;height:34px;padding:0 14px;font-size:13px;font-weight:500;color:var(--text-2);border-right:1px solid var(--border)}
+.seg button:last-child{border-right:0}
+.seg button[aria-checked="true"]{background:var(--blue-50);color:var(--blue-700)}
+.switch{display:inline-flex;align-items:center;gap:10px;font-size:14px;color:var(--text);cursor:pointer;user-select:none}
+.switch input{appearance:none;-webkit-appearance:none;width:36px;height:20px;border-radius:10px;background:var(--border);position:relative;margin:0;cursor:pointer;transition:background .2s}
+.switch input::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.3);transition:transform .2s var(--ease)}
+.switch input:checked{background:var(--blue)}
+.switch input:checked::after{transform:translateX(16px)}
+.switch input:disabled{opacity:.5;cursor:default}
+.muted{color:var(--text-3)}
+.mono{font-family:var(--mono)}
+
+/* Chat UI (generic assistant look) */
+.chatui{background:var(--bg);border:1px solid var(--hair);border-radius:12px;display:flex;flex-direction:column;overflow:hidden}
+.chatui-bar{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--hair);font-size:13px}
+.chatui-bar b{font-weight:500}
+.chatui-log{padding:14px;display:flex;flex-direction:column;gap:14px;min-height:150px}
+.msg.user{align-self:flex-end;max-width:86%}
+.msg.user .bubble{background:var(--surface-3);border-radius:18px 18px 4px 18px;padding:9px 14px;font-size:15px}
+.msg.ai{display:flex;gap:10px;align-items:flex-start;max-width:100%}
+.ava{width:24px;height:24px;border-radius:50%;flex:none;background:conic-gradient(from 200deg,#1A73E8,#8AB4F8,#1A73E8);margin-top:1px}
+.msg.ai .txt{font-size:15px;line-height:1.55;min-width:0}
+.msg.ai ul{margin:0;padding-left:20px}
+.msg.ai li{margin:2px 0}
+.msg mark{background:var(--blue-100);color:inherit;border-radius:3px;padding:0 2px}
+.dots{display:inline-flex;gap:4px;padding:8px 0}
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--text-3);animation:blink 1s infinite}
+.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+.composer{border-top:1px solid var(--hair);padding:10px}
+.composer-box{border:1px solid var(--border);border-radius:22px;padding:6px 6px 6px 14px;display:flex;flex-direction:column;gap:6px;background:var(--bg)}
+.attach{display:none;align-self:flex-start;align-items:center;gap:8px;border:1px solid var(--hair);border-radius:10px;padding:6px 10px 6px 8px;font-size:13px;background:var(--surface-2);margin-top:4px}
+.attach.on{display:inline-flex;animation:pop .3s var(--ease)}
+.attach svg{color:var(--blue);width:18px;height:18px}
+.attach small{display:block;color:var(--text-3);font-size:11px;line-height:1.2}
+.crow{display:flex;align-items:flex-end;gap:8px}
+.cinput{flex:1;min-height:30px;padding:4px 0;font-size:15px;line-height:22px;min-width:0}
+.cinput .ph{color:var(--text-3)}
+.caret{display:inline-block;width:2px;height:18px;background:var(--blue);vertical-align:-3px;margin-left:1px;animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+.send{width:34px;height:34px;border-radius:50%;border:0;background:var(--surface-3);color:var(--text-3);display:grid;place-items:center;flex:none;transition:background .2s,color .2s,transform .15s}
+.send.ready{background:var(--text);color:#fff;animation:pulse 1.2s infinite}
+.send.press{transform:scale(.88)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(32,33,36,.35)}100%{box-shadow:0 0 0 10px rgba(32,33,36,0)}}
+@keyframes pop{from{opacity:0;transform:translateY(6px) scale(.97)}to{opacity:1;transform:none}}
+.msg{animation:pop .3s var(--ease)}
+.filecard{display:flex;align-items:center;gap:8px;border:1px solid var(--border);background:var(--bg);border-radius:10px;padding:8px 10px;font-size:13px;margin-bottom:6px;cursor:pointer;text-align:left;width:100%}
+.filecard svg{color:var(--blue);width:18px;height:18px}
+.filecard small{display:block;color:var(--text-3);font-size:11px}
+.email{display:none;background:var(--bg);border:1px solid var(--hair);border-radius:10px;padding:10px 12px;font-size:13px;color:var(--text-2);margin-bottom:6px;line-height:1.5}
+.email.open{display:block;animation:pop .25s var(--ease)}
+@keyframes flash{0%{box-shadow:0 0 0 0 rgba(26,115,232,.5)}100%{box-shadow:0 0 0 10px rgba(26,115,232,0)}}
+
+/* Temperature */
+.t-panel{margin-top:14px;background:var(--bg);border:1px solid var(--hair);border-radius:12px;padding:14px}
+.t-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:10px;font-size:13px;color:var(--text-2)}
+.t-head b{color:var(--text);font-weight:500;font-size:14px}
+.drow{display:grid;grid-template-columns:minmax(0,1fr) 30% 44px;align-items:center;gap:10px;padding:5px 6px;border-radius:6px;font-size:13px;transition:background .3s}
+.drow .dl{line-height:1.3}
+.drow .db{height:8px;background:var(--surface-3);border-radius:4px;overflow:hidden}
+.drow .db i{display:block;height:100%;background:var(--blue);border-radius:4px;transition:width .35s var(--ease)}
+.drow .dp{font:500 12px var(--mono);text-align:right;color:var(--text-2)}
+.drow.picked{background:var(--blue-50)}
+@container (max-width:420px){.drow{grid-template-columns:minmax(0,1fr) 22% 40px;gap:8px}}
+.tslider{display:flex;align-items:center;gap:12px;flex:1 1 260px}
+.tslider label{font-size:14px;font-weight:500;white-space:nowrap}
+.tslider input{flex:1;accent-color:var(--blue);min-width:120px}
+.tslider output{font:500 14px var(--mono);min-width:30px;color:var(--blue-700)}
+.tscale{display:flex;justify-content:space-between;font-size:11px;color:var(--text-3);margin-top:2px;padding-left:2px}
+.stat{font-size:13px;color:var(--text-2);margin-top:10px}
+.stat b{color:var(--text);font-weight:500}
+.ttag{font:500 11px var(--mono);color:var(--text-3);margin-left:6px}
+
+/* RAG */
+.steps{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.steps span{flex:1 1 0;min-width:70px;text-align:center;font-size:12px;font-weight:500;color:var(--text-3);padding:6px 4px;border-radius:6px;background:var(--bg);border:1px solid var(--hair);transition:all .25s}
+.steps span.on{color:var(--blue-700);background:var(--blue-50);border-color:var(--blue-100)}
+.steps span.done{color:var(--text-2)}
+.steps span.skip{text-decoration:line-through;opacity:.5}
+.rag{display:grid;gap:14px}
+@container (min-width:620px){.rag{grid-template-columns:1fr 1fr;align-items:start}}
+.doc{background:var(--bg);border:1px solid var(--hair);border-radius:12px;overflow:hidden;position:relative;transition:opacity .3s}
+.doc.skipped{opacity:.4}
+.doc-h{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--hair);font-size:13px}
+.doc-h svg{color:var(--red);width:18px;height:18px}
+.doc-h .st{margin-left:auto;font-size:12px;color:var(--text-3)}
+.chunk{position:relative;padding:8px 14px 8px 14px;font-size:13px;line-height:1.45;color:var(--text-2);border-left:3px solid transparent;transition:background .25s,border-color .25s,opacity .25s}
+.chunk b{color:var(--text);font-weight:500}
+.chunk .sc{position:absolute;right:10px;top:8px;font:500 11px var(--mono);padding:1px 6px;border-radius:8px;background:var(--surface-3);color:var(--text-2);opacity:0;transition:opacity .2s}
+.chunk .sc.on{opacity:1}
+.chunk.scan{background:var(--blue-50)}
+.chunk.low{opacity:.55}
+.chunk.hit{border-left-color:var(--blue);background:var(--blue-50);color:var(--text)}
+.chunk.hit .sc{background:var(--blue);color:#fff}
+.chunk.flash{animation:flash .9s 2}
+.chunk p{margin:0;padding-right:44px}
+.tray{margin-top:14px;background:var(--bg);border:1px solid var(--hair);border-radius:12px;padding:10px 14px;min-height:64px}
+.tray-h{font-size:12px;font-weight:500;color:var(--text-2);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.ev{font-size:13px;line-height:1.45;border-left:3px solid var(--blue);padding:4px 10px;background:var(--blue-50);border-radius:0 6px 6px 0;animation:pop .3s var(--ease)}
+.flying{z-index:5;box-shadow:var(--shadow-2);background:var(--bg) !important;border-radius:8px;pointer-events:none}
+.cite{border:0;background:var(--blue-50);color:var(--blue-700);font:500 12px var(--font);border-radius:10px;padding:2px 8px;margin-left:4px;vertical-align:1px}
+.cite:hover{background:var(--blue-100)}
+.warn{display:inline-block;margin-top:6px;font-size:12px;font-weight:500;color:var(--amber);background:var(--amber-50);border-radius:10px;padding:2px 8px}
+
+/* Embedding */
+.emb{display:grid;gap:14px}
+@container (min-width:620px){.emb{grid-template-columns:1.5fr 1fr;align-items:start}}
+.qbar{display:flex;align-items:center;gap:10px;height:44px;border-radius:22px;background:var(--bg);box-shadow:var(--shadow-1);padding:0 16px;margin-bottom:12px;font-size:15px}
+.qbar svg{color:var(--text-2)}
+.qchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.canvas-wrap{position:relative;background:var(--bg);border:1px solid var(--hair);border-radius:12px;overflow:hidden;touch-action:none;cursor:grab;aspect-ratio:1/1;max-height:440px;width:100%}
+.canvas-wrap:active{cursor:grabbing}
+.canvas-wrap canvas{display:block;width:100%;height:100%}
+.hint{position:absolute;left:10px;bottom:8px;font-size:11px;color:var(--text-3);pointer-events:none}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--text-2);margin-top:8px}
+.legend i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:0}
+.nn{background:var(--bg);border:1px solid var(--hair);border-radius:12px;padding:12px 14px}
+.nn h4{margin:0 0 8px;font-size:12px;font-weight:500;color:var(--text-2);text-transform:uppercase;letter-spacing:.06em}
+.nn-row{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:4px 10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--hair);font-size:14px}
+.nn-row:last-child{border-bottom:0}
+.nn-row .bar{grid-column:1/-1;height:4px;background:var(--surface-3);border-radius:2px;overflow:hidden}
+.nn-row .bar i{display:block;height:100%;border-radius:2px;transition:width .4s var(--ease)}
+.nn-row .v{font:500 12px var(--mono);text-align:right;color:var(--text-2)}
+.vec{margin-top:12px;font:12px/1.5 var(--mono);color:var(--text-2);background:var(--surface-2);border-radius:8px;padding:8px 10px;word-break:break-word}
+
+/* Checkpointing */
+.ck{display:grid;gap:14px}
+@container (min-width:620px){.ck{grid-template-columns:1.2fr 1fr;align-items:start}}
+.task{background:var(--bg);border:1px solid var(--hair);border-radius:12px;overflow:hidden;position:relative}
+.task-h{padding:12px 14px;border-bottom:1px solid var(--hair);font-size:14px}
+.task-h small{display:block;color:var(--text-3);font-size:12px}
+.srow{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 14px;font-size:14px;border-bottom:1px solid var(--hair)}
+.srow:last-child{border-bottom:0}
+.srow .ic{width:20px;height:20px;border-radius:50%;border:2px solid var(--border);display:grid;place-items:center;transition:all .2s}
+.srow.running .ic{border-color:var(--blue);border-right-color:transparent;animation:spin .8s linear infinite}
+.srow.done .ic{background:var(--green);border-color:var(--green)}
+.srow.done .ic::after{content:"";width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:translate(0,-1px) rotate(45deg)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.srow .pb{grid-column:2/-1;height:3px;background:var(--surface-3);border-radius:2px;overflow:hidden;margin-top:-4px}
+.srow .pb i{display:block;height:100%;width:0;background:var(--blue)}
+.srow.done .pb i{background:var(--green)}
+.srow .lbl{font-size:11px;font-weight:500;border-radius:8px;padding:1px 7px}
+.lbl.restored{background:var(--blue-50);color:var(--blue-700)}
+.lbl.redo{background:var(--amber-50);color:var(--amber)}
+.crash{position:absolute;inset:0;background:rgba(252,232,230,.94);display:none;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:16px;color:var(--red);font-weight:500}
+.crash small{color:var(--text-2);font-weight:400}
+.crash.on{display:flex;animation:pop .25s var(--ease)}
+.state{background:#FBFBFC;border:1px solid var(--hair);border-radius:12px;overflow:hidden}
+.state-h{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid var(--hair);font-size:13px}
+.state-h b{font-weight:500}
+.saved{font-size:11px;font-weight:500;color:var(--green);background:var(--green-50);border-radius:8px;padding:2px 8px;opacity:0;transition:opacity .3s}
+.saved.on{opacity:1}
+.state pre{margin:0;padding:12px 14px;font:12px/1.6 var(--mono);color:var(--text);white-space:pre-wrap;min-height:150px}
+.state pre .c{color:var(--text-3)}
+.state.flash{animation:flash .8s}
+.ckstats{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:12px;font-size:13px;color:var(--text-2)}
+.ckstats b{color:var(--text);font-weight:500;font-family:var(--mono)}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}}
+</style>
+</head>
+<body>
+<header class="top" id="top">
+  <div class="top-in">
+    <div class="brand"><div><h1 class="h1">AI Basics for Beginners</h1><span>100 AI terms explained visually</span></div><a class="me" href="https://www.linkedin.com/in/jatindinesh" target="_blank" rel="noopener" title="Jatin Dinesh on LinkedIn" aria-label="Jatin Dinesh, AI Trainer. Open LinkedIn profile"><span class="me-name">Jatin Dinesh<small>AI Trainer</small></span><span class="av" data-av></span></a></div>
+    <label class="search">
+      <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14"/></svg>
+      <span class="sr">Search terms</span>
+      <input id="q" type="search" placeholder="Search 100 terms" autocomplete="off" spellcheck="false">
+      <kbd>/</kbd>
+      <button class="clear" id="clear" aria-label="Clear search" hidden><svg class="i" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+    </label>
+    <nav class="chips" id="chips" aria-label="Filter by topic"></nav>
+  </div>
+</header>
+<main>
+  <div class="count" id="count" aria-live="polite"></div>
+  <div class="feed" id="feed"></div>
+  <aside class="author" aria-label="About the author">
+    <span class="av lg" data-av aria-hidden="true"></span>
+    <div>
+      <div class="ow">Designed and built by</div>
+      <h2>Jatin Dinesh</h2>
+      <p>AI Trainer, Bangalore</p>
+      <a class="li" href="https://www.linkedin.com/in/jatindinesh" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13M7.12 20.45H3.56V9h3.56zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0"/></svg>Connect on LinkedIn</a>
+    </div>
+  </aside>
+</main>
+<div class="scrim" id="scrim"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div class="sheet-bar">
+    <button class="ibtn" id="close" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button>
+    <span class="pos" id="pos"></span>
+    <span class="spacer"></span>
+    <button class="ibtn" id="prev" aria-label="Previous term"><svg class="i" viewBox="0 0 24 24"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></button>
+    <button class="ibtn" id="next" aria-label="Next term"><svg class="i" viewBox="0 0 24 24"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></button>
+  </div>
+  <div class="sheet-scroll" id="sheet-scroll"><article id="art"></article></div>
+</section>
+
+<script>/*__GSAP__*/</script>
+<script>const ICONS = /*__ICONS__*/{};</script>
+<script>/*__VIZ__*/</script>
+<script>/*__CONTENT__*/</script>
+<script>
+"use strict";
+const TERMS = /*__TERMS__*/[];
+const BY_ID = new Map(TERMS.map(t => [t.id, t]));
+
+const SECTIONS = [
+  {key:"foundations", name:"Foundations", chip:"Foundations", from:1, to:16, c:"#1A73E8"},
+  {key:"prompting", name:"Prompting and reasoning", chip:"Prompting", from:17, to:24, c:"#1A73E8"},
+  {key:"training", name:"Reliability and training", chip:"Training", from:25, to:34, c:"#D93025"},
+  {key:"retrieval", name:"Retrieval and knowledge", chip:"Retrieval", from:35, to:48, c:"#D93025"},
+  {key:"integration", name:"Outputs and integrations", chip:"Integrations", from:49, to:55, c:"#F9AB00"},
+  {key:"agents", name:"Agents", chip:"Agents", from:56, to:65, c:"#F9AB00"},
+  {key:"tools", name:"Tools and environments", chip:"Tools", from:66, to:76, c:"#188038"},
+  {key:"systems", name:"Agent systems", chip:"Agent systems", from:77, to:92, c:"#188038"},
+  {key:"ops", name:"Operate and secure", chip:"Safety & ops", from:93, to:100, c:"#5F6368"},
+];
+// Ten terms a non-technical leader should know first, in reading order.
+// Essentials: an optional simple-to-advanced path through 10 visual basics (IDs unchanged).
+const CORE = [1, 2, 8, 9, 11, 13, 17, 25, 26, 42];
+const secOf = id => SECTIONS.find(s => id >= s.from && id <= s.to);
+const levelOf = id => id <= 24 ? "Beginner" : id <= 55 ? "Intermediate" : "Advanced";
+const pad = n => String(n).padStart(3, "0");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const ICON = {
+  play:'<svg class="i" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>',
+  replay:'<svg class="i" viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8"/></svg>',
+  up:'<svg class="i" viewBox="0 0 24 24"><path d="m4 12 1.41 1.41L11 7.83V20h2V7.83l5.58 5.59L20 12l-8-8z"/></svg>',
+  doc:'<svg class="i" viewBox="0 0 24 24"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.89 2 2 2h12c1.1 0 2-.9 2-2V8zm2 16H8v-2h8zm0-4H8v-2h8zm-3-5V3.5L18.5 9z"/></svg>',
+  search:'<svg class="i" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14"/></svg>',
+};
+
+/* ---------- Animation runtime ---------- */
+const STALE = Symbol("stale");
+function makeCtx(){
+  const c = {alive:true, run:0, timers:new Set(), cleanups:[]};
+  c.newRun = () => ++c.run;
+  c.wait = (ms, r) => new Promise((res, rej) => {
+    const t = setTimeout(() => { c.timers.delete(t); (c.alive && r === c.run) ? res() : rej(STALE); }, REDUCE ? ms * 0.15 : ms);
+    c.timers.add(t);
+  });
+  c.on = (el, ev, fn, opt) => { el.addEventListener(ev, fn, opt); c.cleanups.push(() => el.removeEventListener(ev, fn, opt)); };
+  c.destroy = () => { c.alive = false; c.timers.forEach(clearTimeout); c.cleanups.forEach(f => f()); };
+  return c;
+}
+const guard = p => p.catch(e => { if (e !== STALE) console.error(e); });
+async function typeText(ctx, r, el, text, cps = 34){
+  el.textContent = "";
+  for (const ch of text){ el.textContent += ch; await ctx.wait(1000 / cps, r); }
+}
+async function streamWords(ctx, r, el, text, wps = 16){
+  el.textContent = "";
+  for (const w of text.split(/(\s+)/)){ el.textContent += w; if (w.trim()) await ctx.wait(1000 / wps, r); }
+}
+function aiMsg(log){
+  const m = document.createElement("div");
+  m.className = "msg ai";
+  m.innerHTML = '<span class="ava" aria-hidden="true"></span><div class="txt"><span class="dots" aria-label="Thinking"><i></i><i></i><i></i></span></div>';
+  log.append(m);
+  return m.querySelector(".txt");
+}
+async function fly(stage, fromEl, toEl){
+  const s = stage.getBoundingClientRect(), a = fromEl.getBoundingClientRect(), b = toEl.getBoundingClientRect();
+  const c = fromEl.cloneNode(true);
+  c.classList.add("flying");
+  Object.assign(c.style, {position:"absolute", left:(a.left - s.left) + "px", top:(a.top - s.top) + "px", width:a.width + "px", margin:0});
+  stage.append(c);
+  const anim = c.animate([
+    {transform:"translate(0,0)", opacity:1},
+    {transform:`translate(${b.left - a.left}px,${b.top - a.top}px) scale(.97)`, opacity:.85}
+  ], {duration: REDUCE ? 1 : 750, easing:"cubic-bezier(.2,.7,.2,1)"});
+  await anim.finished.catch(() => {});
+  c.remove();
+}
+
+/* ---------- The five pilot demonstrations ---------- */
+const ANIM = {};
+
+/* 17 Prompt */
+ANIM[17] = {
+  related:[18,19,20,21],
+  notice:"The prompt is the whole input: your instruction plus the attached email. Change one instruction and the shape of the answer changes with it.",
+  example:"A support lead pastes a customer email into an assistant and asks for three bullets. Everything the model works from is in that message: the instruction, the email, and the format it should answer in.",
+  thumb:`<svg viewBox="0 0 320 160" aria-hidden="true"><rect width="320" height="160" fill="#E8F0FE"/><rect x="150" y="20" width="134" height="28" rx="14" fill="#fff"/><rect x="164" y="31" width="92" height="6" rx="3" fill="#1A73E8" opacity=".55"/><circle cx="46" cy="70" r="8" fill="#1A73E8"/><circle cx="66" cy="70" r="2.5" fill="#5F6368"/><rect x="74" y="67" width="118" height="6" rx="3" fill="#5F6368" opacity=".35"/><circle cx="66" cy="84" r="2.5" fill="#5F6368"/><rect x="74" y="81" width="96" height="6" rx="3" fill="#5F6368" opacity=".35"/><circle cx="66" cy="98" r="2.5" fill="#5F6368"/><rect x="74" y="95" width="130" height="6" rx="3" fill="#5F6368" opacity=".35"/><rect x="36" y="118" width="248" height="28" rx="14" fill="#fff" stroke="#DADCE0"/><rect x="50" y="129" width="110" height="6" rx="3" fill="#202124" opacity=".55"/><rect x="161" y="125" width="2" height="14" fill="#1A73E8"/><circle cx="268" cy="132" r="9" fill="#202124"/><path d="M268 127v10M264 131l4-4 4 4" stroke="#fff" stroke-width="1.6" fill="none"/></svg>`,
+  mount(stage, ctx){
+    const EMAIL = "Hi, I ordered a blender (order #4471) on Monday. It arrived with a cracked jar. I need a replacement before Friday because it's a gift. Do I have to send the broken one back? Thanks, Maya";
+    const V = {
+      bullets:{pre:"Summarize this customer email in ", mark:"3 bullets", post:"",
+        out:{list:["Order #4471: the blender arrived with a cracked jar.","She needs a replacement before Friday; it's a gift.","She asks whether the broken jar must be returned."]}},
+      sentence:{pre:"Summarize this customer email in ", mark:"one sentence", post:"",
+        out:{text:"The customer's blender (order #4471) arrived cracked, and she wants a replacement before Friday plus return instructions."}},
+      reply:{pre:"Draft a ", mark:"short, polite reply", post:" to this customer email",
+        out:{text:"Hi, I'm sorry your blender arrived damaged. We'll check the replacement options and whether a return is needed, then confirm the next steps for order #4471."}},
+    };
+    stage.innerHTML = `
+      <div class="chatui">
+        <div class="chatui-bar"><b>Assistant</b><span class="muted">New chat</span></div>
+        <div class="chatui-log" aria-live="polite"></div>
+        <div class="composer"><div class="composer-box">
+          <div class="attach">${ICON.doc}<span>customer-email.txt<small>Text file</small></span></div>
+          <div class="crow"><div class="cinput"><span class="typed"></span><span class="caret" hidden></span><span class="ph">Message the assistant</span></div>
+          <button class="send" aria-label="Send">${ICON.up}</button></div>
+        </div></div>
+      </div>
+      <div class="controls">
+        <span style="font-size:14px;color:var(--text-2)">Ask for</span>
+        <div class="seg" role="radiogroup" aria-label="Instruction">
+          <button role="radio" data-k="bullets" aria-checked="true">3 bullets</button>
+          <button role="radio" data-k="sentence" aria-checked="false">1 sentence</button>
+          <button role="radio" data-k="reply" aria-checked="false">A reply</button>
+        </div>
+        <button class="btn" data-act="replay">${ICON.replay}Replay</button>
+      </div>`;
+    const $ = s => stage.querySelector(s);
+    const log = $(".chatui-log"), attach = $(".attach"), typed = $(".typed"), caret = $(".caret"), ph = $(".ph"), send = $(".send");
+    let cur = "bullets";
+    async function play(k){
+      const r = ctx.newRun(), v = V[k];
+      log.innerHTML = ""; typed.textContent = ""; ph.hidden = false; caret.hidden = true;
+      send.classList.remove("ready"); attach.classList.remove("on");
+      await ctx.wait(350, r);
+      attach.classList.add("on");
+      await ctx.wait(500, r);
+      ph.hidden = true; caret.hidden = false;
+      await typeText(ctx, r, typed, v.pre + v.mark + v.post);
+      send.classList.add("ready");
+      await Promise.race([ctx.wait(1100, r), new Promise(res => send.addEventListener("click", res, {once:true}))]);
+      if (r !== ctx.run || !ctx.alive) return;
+      send.classList.remove("ready"); send.classList.add("press");
+      await ctx.wait(150, r);
+      send.classList.remove("press");
+      typed.textContent = ""; caret.hidden = true; ph.hidden = false; attach.classList.remove("on");
+      const u = document.createElement("div");
+      u.className = "msg user";
+      u.innerHTML = `<button class="filecard" aria-expanded="false">${ICON.doc}<span>customer-email.txt<small>Tap to read</small></span></button><div class="email">${esc(EMAIL)}</div><div class="bubble">${esc(v.pre)}<mark>${esc(v.mark)}</mark>${esc(v.post)}</div>`;
+      log.append(u);
+      const fc = u.querySelector(".filecard");
+      fc.addEventListener("click", () => { const open = u.querySelector(".email").classList.toggle("open"); fc.setAttribute("aria-expanded", open); });
+      await ctx.wait(450, r);
+      const txt = aiMsg(log);
+      await ctx.wait(900, r);
+      txt.innerHTML = "";
+      if (v.out.list){
+        const ul = document.createElement("ul"); txt.append(ul);
+        for (const item of v.out.list){ const li = document.createElement("li"); ul.append(li); await streamWords(ctx, r, li, item, 18); }
+      } else {
+        const p = document.createElement("div"); txt.append(p);
+        await streamWords(ctx, r, p, v.out.text, 18);
+      }
+    }
+    stage.querySelectorAll(".seg button").forEach(b => ctx.on(b, "click", () => {
+      stage.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-checked", x === b));
+      cur = b.dataset.k; guard(play(cur));
+    }));
+    ctx.on($('[data-act="replay"]'), "click", () => guard(play(cur)));
+    guard(play(cur));
+  }
+};
+
+/* 16 Temperature */
+ANIM[16] = {
+  related:[9,11,15,17],
+  notice:"Low temperature sharpens the odds toward the top choice, so repeated sends give the same answer. High temperature flattens them, so less likely options get picked more often. At 0 the model always takes the top choice.",
+  example:"A retailer generates product descriptions at low temperature so the wording stays consistent across 2,000 listings, then raises it for a brainstorm where variety is the point.",
+  thumb:`<svg viewBox="0 0 320 160" aria-hidden="true"><rect width="320" height="160" fill="#E8F0FE"/><g fill="#1A73E8"><rect x="40" y="26" width="190" height="12" rx="6"/><rect x="40" y="46" width="140" height="12" rx="6" opacity=".8"/><rect x="40" y="66" width="96" height="12" rx="6" opacity=".6"/><rect x="40" y="86" width="60" height="12" rx="6" opacity=".45"/></g><rect x="40" y="126" width="240" height="4" rx="2" fill="#DADCE0"/><rect x="40" y="126" width="120" height="4" rx="2" fill="#1A73E8"/><circle cx="160" cy="128" r="9" fill="#fff" stroke="#1A73E8" stroke-width="3"/><text x="248" y="99" font-family="Roboto Mono,monospace" font-size="16" fill="#1967D2">0.7</text></svg>`,
+  mount(stage, ctx){
+    const C = [
+      ["Where every dog is a regular.", 3.0],
+      ["Coffee for you, treats for them.", 2.6],
+      ["Sip, sit, stay.", 2.2],
+      ["Pawsitively the best brew in town.", 1.5],
+      ["Espresso yourself, then fetch.", 1.0],
+      ["Bark-ista approved.", 0.6],
+      ["Unleash your Sunday.", 0.2],
+    ];
+    stage.innerHTML = `
+      <div class="controls" style="margin-top:0">
+        <div class="tslider"><label for="temp">Temperature</label><input id="temp" type="range" min="0" max="1.5" step="0.1" value="0.7"><output>0.7</output></div>
+        <button class="btn primary" data-act="one">${ICON.up}Send</button>
+        <button class="btn noicon" data-act="five">Send 5 times</button>
+      </div>
+      <p class="demo-hint">Lower: the same reply again and again. Higher: more varied replies. A local simulation, not a live AI.</p>
+      <div class="stat" style="margin:0 0 12px">Different taglines in the last 5 replies: <b class="distinct">0</b> of <b class="seen">0</b></div>
+      <div class="chatui">
+        <div class="chatui-bar"><b>Assistant</b><span class="muted">Replies newest first</span></div>
+        <div class="chatui-log" style="min-height:0"><div class="msg user"><div class="bubble">Give my dog café a catchy tagline.</div></div><div class="samples" style="display:flex;flex-direction:column;gap:10px"></div></div>
+      </div>
+      <details class="t-panel"><summary class="t-head"><b>Show the odds</b><span>Simulated</span></summary>
+        <div class="dist">${C.map((c,i) => `<div class="drow" data-i="${i}"><span class="dl">${esc(c[0])}</span><span class="db"><i></i></span><span class="dp"></span></div>`).join("")}</div>
+      </details>`;
+    const $ = s => stage.querySelector(s);
+    const slider = $("#temp"), out = $("output"), samples = $(".samples"), rows = [...stage.querySelectorAll(".drow")];
+    let probs = [], history = [];
+    function compute(T){
+      if (T === 0) return C.map((_, i) => i === 0 ? 1 : 0);
+      const e = C.map(c => Math.exp(c[1] / T)), s = e.reduce((a, b) => a + b, 0);
+      return e.map(x => x / s);
+    }
+    function render(){
+      const T = +slider.value; out.textContent = T.toFixed(1);
+      probs = compute(T);
+      rows.forEach((row, i) => {
+        row.querySelector("i").style.width = (probs[i] * 100).toFixed(1) + "%";
+        row.querySelector(".dp").textContent = probs[i] < 0.005 ? "<1%" : Math.round(probs[i] * 100) + "%";
+      });
+    }
+    function sample(){
+      let x = Math.random(), i = 0;
+      for (; i < probs.length - 1; i++){ x -= probs[i]; if (x <= 0) break; }
+      return i;
+    }
+    function sendOne(){
+      const i = sample(), T = +slider.value;
+      rows.forEach(r => r.classList.toggle("picked", +r.dataset.i === i));
+      const m = document.createElement("div");
+      m.className = "msg ai";
+      m.innerHTML = `<span class="ava" aria-hidden="true"></span><div class="txt">${esc(C[i][0])}<span class="ttag">T ${T.toFixed(1)}</span></div>`;
+      samples.prepend(m);
+      while (samples.children.length > 5) samples.lastChild.remove();
+      history.unshift(i); history = history.slice(0, 5);
+      $(".distinct").textContent = new Set(history).size;
+      $(".seen").textContent = history.length;
+    }
+    async function sendFive(){
+      const r = ctx.newRun();
+      for (let k = 0; k < 5; k++){ sendOne(); await ctx.wait(320, r); }
+    }
+    ctx.on(slider, "input", () => { ctx.newRun(); history = []; $(".distinct").textContent = 0; $(".seen").textContent = 0; render(); });
+    ctx.on($('[data-act="one"]'), "click", sendOne);
+    ctx.on($('[data-act="five"]'), "click", () => guard(sendFive()));
+    render();
+    guard((async () => { const r = ctx.run; await ctx.wait(700, r); await sendFive(); })());
+  }
+};
+
+/* 42 RAG */
+ANIM[42] = {
+  related:[41,43,44,26,37],
+  notice:"The answer is written from the retrieved paragraph, and the citation links straight back to it. Switch retrieval off to see how the answer changes without retrieved company evidence.",
+  example:"An HR assistant answers policy questions by first pulling the matching paragraph from the company handbook, then writing an answer that cites it. When the handbook changes, the answers change with it. No retraining needed.",
+  thumb:`<svg viewBox="0 0 320 160" aria-hidden="true"><rect width="320" height="160" fill="#E8F0FE"/><rect x="34" y="20" width="110" height="122" rx="8" fill="#fff" stroke="#DADCE0"/><g fill="#5F6368" opacity=".3"><rect x="48" y="36" width="80" height="5" rx="2.5"/><rect x="48" y="48" width="66" height="5" rx="2.5"/><rect x="48" y="104" width="76" height="5" rx="2.5"/><rect x="48" y="116" width="58" height="5" rx="2.5"/></g><rect x="40" y="64" width="98" height="30" rx="4" fill="#D2E3FC"/><rect x="40" y="64" width="3" height="30" fill="#1A73E8"/><rect x="50" y="72" width="76" height="5" rx="2.5" fill="#1A73E8"/><rect x="50" y="82" width="56" height="5" rx="2.5" fill="#1A73E8" opacity=".6"/><path d="M152 79h40" stroke="#1A73E8" stroke-width="2" stroke-dasharray="4 4"/><path d="M188 73l8 6-8 6" fill="none" stroke="#1A73E8" stroke-width="2"/><rect x="204" y="58" width="90" height="44" rx="12" fill="#fff"/><rect x="216" y="70" width="52" height="5" rx="2.5" fill="#202124" opacity=".5"/><rect x="216" y="82" width="34" height="5" rx="2.5" fill="#202124" opacity=".5"/><rect x="256" y="79" width="26" height="12" rx="6" fill="#D2E3FC"/><text x="264" y="88.5" font-family="Roboto,sans-serif" font-size="9" font-weight="500" fill="#1967D2">1</text></svg>`,
+  mount(stage, ctx){
+    const CH = [
+      ["1. Purpose","This policy covers business travel for all full-time employees.",0.12],
+      ["2. Flights","Book economy class for flights under 6 hours.",0.27],
+      ["3. Hotels","Hotels are reimbursed up to 150 per night in large cities.",0.48],
+      ["4. Reimbursement cap","Total travel reimbursement is capped at 2,000 per trip. Claims above the cap need director approval.",0.91],
+      ["5. Receipts","Submit all receipts within 30 days of returning.",0.19],
+    ];
+    const Q = "What's our travel reimbursement cap?";
+    stage.innerHTML = `
+      <div class="controls" style="margin-top:0">
+        <label class="switch"><input type="checkbox" checked> Retrieval on</label>
+        <button class="btn" data-act="replay">${ICON.replay}Replay</button>
+      </div>
+      <div class="steps" aria-label="Pipeline"><span data-s="1">1 Ask</span><span data-s="2">2 Search</span><span data-s="3">3 Evidence</span><span data-s="4">4 Answer</span></div>
+      <div class="rag">
+        <div class="chatui"><div class="chatui-bar"><b>Company assistant</b><span class="muted">HR</span></div><div class="chatui-log" aria-live="polite"></div></div>
+        <div>
+          <details class="doc-wrap"><summary class="doc-sum">View source: travel-policy.pdf <span class="st-mini"></span></summary>
+          <div class="doc"><div class="doc-h">${ICON.doc}<span>travel-policy.pdf</span><span class="st"></span></div>
+            ${CH.map((c,i) => `<div class="chunk" data-i="${i}"><p><b>${c[0]}</b> ${esc(c[1])}</p><span class="sc">${c[2].toFixed(2)}</span></div>`).join("")}
+          </div></details>
+          <div class="tray"><div class="tray-h">Retrieved evidence</div><div class="tray-b"><span class="muted" style="font-size:13px">Empty until the search runs.</span></div></div>
+        </div>
+      </div>`;
+    const $ = s => stage.querySelector(s);
+    const docWrap = $(".doc-wrap"), stMini = $(".st-mini");
+    new MutationObserver(() => { stMini.textContent = $(".doc-h .st").textContent ? "· " + $(".doc-h .st").textContent : ""; }).observe($(".doc-h .st"), {childList:true, characterData:true, subtree:true});
+    const log = $(".chatui-log"), doc = $(".doc"), trayB = $(".tray-b"), st = $(".doc-h .st"), sw = $(".switch input"), swLabel = $(".switch");
+    const chunks = [...stage.querySelectorAll(".chunk")], steps = [...stage.querySelectorAll(".steps span")];
+    const hitI = 3;
+    function step(n, skip = []){
+      steps.forEach((s, i) => { s.classList.toggle("on", i + 1 === n); s.classList.toggle("done", i + 1 < n); s.classList.toggle("skip", skip.includes(i + 1)); });
+    }
+    function reset(){
+      log.innerHTML = ""; doc.classList.remove("skipped"); st.textContent = "";
+      chunks.forEach(c => { c.className = "chunk"; c.querySelector(".sc").classList.remove("on"); });
+      trayB.innerHTML = '<span class="muted" style="font-size:13px">Empty until the search runs.</span>';
+      step(0);
+    }
+    async function play(){
+      const r = ctx.newRun(), on = sw.checked;
+      reset();
+      await ctx.wait(300, r);
+      step(1);
+      const u = document.createElement("div"); u.className = "msg user"; u.innerHTML = '<div class="bubble"></div>'; log.append(u);
+      await typeText(ctx, r, u.firstChild, Q, 40);
+      await ctx.wait(500, r);
+      if (on){
+        step(2); st.textContent = "Searching";
+        for (const [i, c] of chunks.entries()){
+          c.classList.add("scan"); await ctx.wait(380, r);
+          c.querySelector(".sc").classList.add("on"); c.classList.remove("scan");
+          c.classList.add(i === hitI ? "hit" : "low");
+        }
+        st.textContent = "Best match: section 4";
+        await ctx.wait(600, r);
+        step(3);
+        trayB.innerHTML = '<div class="ev" style="visibility:hidden"><b>[1] Section 4.</b> ' + esc(CH[hitI][1]) + '</div>';
+        const ev = trayB.firstChild;
+        await fly(stage, chunks[hitI], ev);
+        if (r !== ctx.run) return;
+        ev.style.visibility = "";
+        await ctx.wait(500, r);
+        step(4);
+        const txt = aiMsg(log);
+        await ctx.wait(800, r);
+        const p = document.createElement("span"); txt.innerHTML = ""; txt.append(p);
+        await streamWords(ctx, r, p, "Each trip is capped at 2,000. Anything above that needs director approval.", 14);
+        const cite = document.createElement("button");
+        cite.className = "cite"; cite.textContent = "1 travel-policy §4"; cite.setAttribute("aria-label", "Show source: travel policy section 4");
+        cite.addEventListener("click", () => {
+          docWrap.open = true;
+          const c = chunks[hitI]; c.classList.remove("flash"); void c.offsetWidth; c.classList.add("flash");
+          c.scrollIntoView({behavior: REDUCE ? "auto" : "smooth", block:"center"});
+        });
+        txt.append(cite);
+        step(5);
+      } else {
+        step(4, [2, 3]); doc.classList.add("skipped"); st.textContent = "Not consulted";
+        trayB.innerHTML = '<span class="muted" style="font-size:13px">Nothing retrieved.</span>';
+        const txt = aiMsg(log);
+        await ctx.wait(800, r);
+        const p = document.createElement("span"); txt.innerHTML = ""; txt.append(p);
+        await streamWords(ctx, r, p, "I can't see your company's travel policy, so I can't tell you its cap. Many companies set a limit per trip; check the policy or ask HR.", 14);
+        const w = document.createElement("div"); w.className = "warn"; w.textContent = "Not verified from your documents."; txt.append(w);
+        step(5, [2, 3]);
+      }
+    }
+    ctx.on($('[data-act="replay"]'), "click", () => guard(play()));
+    ctx.on(sw, "change", () => { swLabel.lastChild.textContent = sw.checked ? " Retrieval on" : " Retrieval off"; guard(play()); });
+    guard(play());
+  }
+};
+
+/* 35 Embedding */
+ANIM[35] = {
+  related:[36,37,38,40],
+  notice:"Phrases with similar meaning get similar vectors, so they point in similar directions and sit close together. Search ranks by that direction (cosine similarity), not by shared words: 'cheap flights' and 'low-cost airfare' share none.",
+  example:"A help center turns every article into an embedding. A search for 'cheap flights' finds the article titled 'Low-cost airfare' because the two vectors point almost the same way, even though they share no words.",
+  thumb:`<svg viewBox="0 0 320 160" aria-hidden="true"><rect width="320" height="160" fill="#E8F0FE"/><g stroke="#DADCE0"><path d="M160 130V30M160 130L60 150M160 130l120 14"/></g><g fill="#1A73E8"><circle cx="232" cy="64" r="6"/><circle cx="248" cy="78" r="6"/><circle cx="222" cy="84" r="6"/><circle cx="244" cy="54" r="6"/></g><g fill="#188038"><circle cx="86" cy="52" r="6"/><circle cx="102" cy="40" r="6"/><circle cx="74" cy="68" r="6"/></g><g fill="#F9AB00"><circle cx="120" cy="116" r="6"/><circle cx="136" cy="126" r="6"/><circle cx="108" cy="130" r="6"/></g><path d="M160 130L236 72" stroke="#202124" stroke-width="1.5"/><circle cx="236" cy="72" r="10" fill="none" stroke="#202124" stroke-width="2.5"/></svg>`,
+  mount(stage, ctx){
+    const COL = {travel:"#1A73E8", food:"#188038", pets:"#E8A100"};
+    const P = [
+      ["low-cost airfare","travel",[0.85,0.30,-0.05]],["budget airline tickets","travel",[0.70,0.50,-0.35]],
+      ["discount plane fares","travel",[0.95,-0.05,-0.35]],["last-minute holiday deals","travel",[0.55,0.55,0.25]],
+      ["banana bread","food",[-0.60,0.65,0.05]],["sourdough starter tips","food",[-0.30,0.85,0.45]],
+      ["10-minute muffins","food",[-0.75,0.40,0.40]],["easy cookie recipes","food",[-0.45,0.55,-0.05]],
+      ["puppy potty training","pets",[0.05,-0.35,0.90]],["dog obedience tips","pets",[0.35,-0.60,0.65]],
+      ["kitten care basics","pets",[-0.30,-0.20,0.90]],["best dog leash","pets",[0.45,-0.25,0.70]],
+    ];
+    const GROUP = {travel:"Travel", food:"Baking", pets:"Pets"};
+    const QUERIES = [["cheap flights",[0.88,0.20,-0.18]],["easy baking ideas",[-0.50,0.66,0.28]],["how to train a puppy",[0.16,-0.46,0.82]]];
+    stage.innerHTML = `
+      <div class="qbar">${ICON.search}<span class="qtext"></span></div>
+      <div class="qchips" role="group" aria-label="Try a search">${QUERIES.map((q,i) => `<button class="fchip" data-q="${i}" aria-pressed="${i===0}">${esc(q[0])}</button>`).join("")}</div>
+      <div class="emb">
+        <div>
+          <div class="canvas-wrap"><canvas aria-label="3D map of phrase embeddings. Drag to rotate, tap a phrase to search with it."></canvas><span class="hint">Drag to rotate. Tap a dot to search with it.</span></div>
+          <div class="legend"><span><i style="background:${COL.travel}"></i>Travel</span><span><i style="background:${COL.food}"></i>Baking</span><span><i style="background:${COL.pets}"></i>Pets</span><span><i style="background:#202124"></i>Your search</span></div>
+        </div>
+        <div class="nn"><h4>Nearest by meaning</h4><p class="demo-hint" style="margin:0 0 8px">Scores are illustrative cosine similarity, not confidence or truth.</p><div class="nn-list"></div><div class="vec"></div></div>
+      </div>`;
+    const $ = s => stage.querySelector(s);
+    const wrap = $(".canvas-wrap"), cv = $("canvas"), g = cv.getContext("2d");
+    const cos = (a, b) => { const d = a[0]*b[0]+a[1]*b[1]+a[2]*b[2]; return d / (Math.hypot(...a) * Math.hypot(...b)); };
+    let yaw = 2.7, pitch = -0.6, W = 0, H = 0, dpr = 1;
+    let qName = QUERIES[0][0], qFrom = QUERIES[0][1].slice(), qTo = QUERIES[0][1].slice(), qT = 1, excl = -1, nearest = [];
+    let dragging = false, lastX = 0, lastY = 0, moved = 0, lastInteract = 0, raf = 0, ripple = 0;
+    function resize(){
+      const r = wrap.getBoundingClientRect(); dpr = Math.min(2, devicePixelRatio || 1);
+      W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr;
+    }
+    let fit = null;
+    function raw(v){
+      const [x, y, z] = v, cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+      const x1 = x*cy + z*sy, z1 = -x*sy + z*cy, y1 = y*cp - z1*sp, z2 = y*sp + z1*cp;
+      const f = 3.4 / (3.4 + z2);
+      return {rx: x1*f, ry: -y1*f, z: z2, f};
+    }
+    // Keep the whole cloud framed as it rotates (smoothed so it never jumps).
+    function updateFit(){
+      const rs = [...P.map(p => raw(p[2])), raw(qVec()), raw([0,0,0])];
+      const xs = rs.map(r => r.rx), ys = rs.map(r => r.ry);
+      const minX = Math.min(...xs), maxX = Math.max(...xs), minY = Math.min(...ys), maxY = Math.max(...ys);
+      const t = {s: Math.min((W - 130) / (maxX - minX || 1), (H - 90) / (maxY - minY || 1)), cx: (minX + maxX) / 2, cy: (minY + maxY) / 2};
+      fit = fit ? {s: fit.s + (t.s - fit.s) * .08, cx: fit.cx + (t.cx - fit.cx) * .08, cy: fit.cy + (t.cy - fit.cy) * .08} : t;
+    }
+    function proj(v){
+      const r = raw(v);
+      return {x: W/2 + (r.rx - fit.cx) * fit.s, y: H/2 + 10 + (r.ry - fit.cy) * fit.s, z: r.z, f: r.f};
+    }
+    const lerp = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+    const qVec = () => lerp(qFrom, qTo, 1 - Math.pow(1 - qT, 3));
+    function setQuery(name, vec, exclude){
+      qFrom = qVec(); qTo = vec.slice(); qT = 0; qName = name; excl = exclude; ripple = 1;
+      $(".qtext").textContent = name;
+      nearest = P.map((p, i) => ({i, s: cos(vec, p[2])})).filter(o => o.i !== exclude).sort((a, b) => b.s - a.s);
+      $(".nn-list").innerHTML = nearest.slice(0, 4).map((o, k) => `<div class="nn-row"><span>${k < 3 ? `<b class="nn-k">${k + 1}</b>` : ""}${esc(P[o.i][0])}</span><span class="v">${o.s.toFixed(2)}</span><span class="bar"><i style="width:0;background:${COL[P[o.i][1]]}" data-w="${Math.max(0, o.s) * 100}"></i></span></div>`).join("")
+        + `<div class="nn-row" style="opacity:.55"><span>${esc(P[nearest[nearest.length-1].i][0])} <span class="muted">(furthest)</span></span><span class="v">${nearest[nearest.length-1].s.toFixed(2)}</span></div>`;
+      requestAnimationFrame(() => stage.querySelectorAll(".nn-row .bar i").forEach(i => i.style.width = i.dataset.w + "%"));
+      $(".vec").textContent = `"${name}" → [${vec.map(v => v.toFixed(2)).join(", ")}, …] Real embeddings have hundreds or thousands of numbers; this 3D view is an illustrative projection.`;
+    }
+    function draw(){
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+      updateFit();
+      const o = proj([0,0,0]);
+      g.lineWidth = 1; g.font = "11px Roboto, sans-serif";
+      [[1,0,0],[0,1,0],[0,0,1]].forEach(a => {
+        const p = proj(a.map(v => v * 1.15)), n = proj(a.map(v => -v * 0.5));
+        g.strokeStyle = "#E8EAED"; g.beginPath(); g.moveTo(n.x, n.y); g.lineTo(p.x, p.y); g.stroke();
+      });
+      const q = qVec(), qp = proj(q);
+      const top3 = new Set(nearest.slice(0, 3).map(o => o.i));
+      g.setLineDash([3, 4]); g.strokeStyle = "rgba(32,33,36,.35)";
+      top3.forEach(i => { const p = proj(P[i][2]); g.beginPath(); g.moveTo(qp.x, qp.y); g.lineTo(p.x, p.y); g.stroke(); });
+      g.setLineDash([]);
+      g.strokeStyle = "#202124"; g.lineWidth = 1.5; g.beginPath(); g.moveTo(o.x, o.y); g.lineTo(qp.x, qp.y); g.stroke();
+      const pts = P.map((p, i) => ({i, ...proj(p[2])})).sort((a, b) => b.z - a.z), badges = [];
+      const small = W < 380, showAll = W >= 520, narrow = W <= 430;
+      const rank = new Map(nearest.slice(0, 3).map((o, k) => [o.i, k + 1]));
+      const label = (text, x, y) => {
+        const w = g.measureText(text).width;
+        if (x + 9 + w > W - 6) g.fillText(text, x - 9 - w, y + 4); else g.fillText(text, x + 9, y + 4);
+      };
+      for (const p of pts){
+        const d = P[p.i], hot = top3.has(p.i), dim = !hot && p.i !== excl;
+        g.globalAlpha = dim ? 0.5 : 1;
+        g.fillStyle = COL[d[1]]; g.beginPath(); g.arc(p.x, p.y, (hot ? 6.5 : 5) * p.f, 0, 7); g.fill();
+        if (narrow && hot) badges.push(p); // phones: numbered badges, drawn last so the query marker never hides them
+        else if (showAll || hot){
+          g.fillStyle = hot ? "#202124" : "#5F6368"; g.font = (hot ? "500 " : "") + (small ? 11 : 12) + "px Roboto, sans-serif";
+          label(d[0], p.x, p.y);
+        }
+      }
+      g.globalAlpha = 1;
+      if (!showAll && !narrow){
+        const hotGroups = new Set([...top3].map(i => P[i][1]));
+        for (const k of Object.keys(GROUP)){
+          if (hotGroups.has(k)) continue;
+          const m = [0, 1, 2].map(j => P.filter(p => p[1] === k).reduce((s, p) => s + p[2][j], 0) / 4);
+          const c = proj(m); g.fillStyle = COL[k]; g.font = "500 12px Roboto, sans-serif";
+          label(GROUP[k] + " phrases", c.x + 6, c.y - 26);
+        }
+      }
+      if (ripple > 0){ g.strokeStyle = `rgba(32,33,36,${ripple * 0.5})`; g.lineWidth = 2; g.beginPath(); g.arc(qp.x, qp.y, 10 + (1 - ripple) * 22, 0, 7); g.stroke(); }
+      g.fillStyle = "#fff"; g.strokeStyle = "#202124"; g.lineWidth = 3; g.beginPath(); g.arc(qp.x, qp.y, 8, 0, 7); g.fill(); g.stroke();
+      g.fillStyle = "#202124"; g.font = "500 " + (small ? 11.5 : 13) + "px Roboto, sans-serif";
+      const lw = g.measureText(qName).width, lx = Math.min(Math.max(8, qp.x - lw / 2), W - lw - 8);
+      g.fillStyle = "rgba(255,255,255,.9)"; g.fillRect(lx - 4, qp.y - 30, lw + 8, 18);
+      g.fillStyle = "#202124"; g.fillText(qName, lx, qp.y - 17);
+      // Numbered badges sit outside the query marker and away from each other, joined to their dot.
+      const placed = [];
+      for (const p of badges){
+        // Try spots on growing rings around the dot; keep clear of the query marker, its label and other badges.
+        const inLabel = (x, y) => x > lx - 14 && x < lx + lw + 14 && y > qp.y - 40 && y < qp.y - 2;
+        const ok = (x, y) => x > 10 && x < W - 10 && y > 10 && y < H - 10 && Math.hypot(x - qp.x, y - qp.y) >= 22 && !inLabel(x, y) && !placed.some(o => Math.hypot(o[0] - x, o[1] - y) < 20);
+        let bx = p.x, by = p.y;
+        if (!ok(bx, by)){
+          const base = Math.atan2(p.y - qp.y, p.x - qp.x); let found = false;
+          for (let r = 14; r <= 60 && !found; r += 8) for (let s = 0; s < 12 && !found; s++){
+            const ang = base + (s % 2 ? 1 : -1) * Math.ceil(s / 2) * Math.PI / 6, x = p.x + Math.cos(ang) * r, y = p.y + Math.sin(ang) * r;
+            if (ok(x, y)){ bx = x; by = y; found = true; }
+          }
+        }
+        placed.push([bx, by]);
+        const col = COL[P[p.i][1]];
+        if (bx !== p.x || by !== p.y){ g.strokeStyle = col; g.lineWidth = 1.5; g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(bx, by); g.stroke(); }
+        g.fillStyle = "#fff"; g.beginPath(); g.arc(bx, by, 9, 0, 7); g.fill(); g.strokeStyle = col; g.lineWidth = 2; g.stroke();
+        g.fillStyle = "#202124"; g.font = "500 11px Roboto, sans-serif"; g.textAlign = "center"; g.fillText(String(rank.get(p.i)), bx, by + 4); g.textAlign = "start";
+      }
+    }
+    function tick(){
+      if (!ctx.alive) return;
+      if (!dragging && performance.now() - lastInteract > 3500 && !REDUCE) yaw += 0.0015;
+      if (qT < 1) qT = Math.min(1, qT + 0.035);
+      if (ripple > 0) ripple = Math.max(0, ripple - 0.02);
+      draw(); raf = requestAnimationFrame(tick);
+    }
+    ctx.on(wrap, "pointerdown", e => { dragging = true; moved = 0; lastX = e.clientX; lastY = e.clientY; wrap.setPointerCapture(e.pointerId); lastInteract = performance.now(); });
+    ctx.on(wrap, "pointermove", e => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX, dy = e.clientY - lastY; moved += Math.abs(dx) + Math.abs(dy);
+      yaw += dx * 0.01; pitch = Math.max(-1.2, Math.min(1.2, pitch + dy * 0.01)); lastX = e.clientX; lastY = e.clientY; lastInteract = performance.now();
+    });
+    ctx.on(wrap, "pointerup", e => {
+      dragging = false; lastInteract = performance.now();
+      if (moved > 6) return;
+      const r = wrap.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+      let best = -1, bd = 22;
+      P.forEach((p, i) => { const q = proj(p[2]), d = Math.hypot(q.x - x, q.y - y); if (d < bd){ bd = d; best = i; } });
+      if (best >= 0){ stage.querySelectorAll(".qchips .fchip").forEach(b => b.setAttribute("aria-pressed", false)); setQuery(P[best][0], P[best][2], best); }
+    });
+    ctx.on(wrap, "pointercancel", () => { dragging = false; });
+    stage.querySelectorAll(".qchips .fchip").forEach(b => ctx.on(b, "click", () => {
+      stage.querySelectorAll(".qchips .fchip").forEach(x => x.setAttribute("aria-pressed", x === b));
+      const q = QUERIES[+b.dataset.q]; setQuery(q[0], q[1], -1);
+    }));
+    const ro = new ResizeObserver(resize); ro.observe(wrap); ctx.cleanups.push(() => ro.disconnect(), () => cancelAnimationFrame(raf));
+    resize(); setQuery(QUERIES[0][0], QUERIES[0][1], -1); qT = 1; tick();
+  }
+};
+
+/* 80 Checkpointing */
+ANIM[80] = {
+  related:[79,78,59,62],
+  notice:"With checkpointing on, a crash only costs the step that was in progress; the agent reloads its saved state and carries on. Switch it off and the same crash means redoing every finished step.",
+  example:"A nightly agent reconciles 500 invoices and saves its progress after each one. When the server restarts at invoice 312, it resumes at 313 instead of starting from the first invoice again.",
+  thumb:`<svg viewBox="0 0 320 160" aria-hidden="true"><rect width="320" height="160" fill="#E8F0FE"/><path d="M50 92h220" stroke="#DADCE0" stroke-width="4" stroke-linecap="round"/><path d="M50 92h110" stroke="#188038" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="92" r="12" fill="#188038"/><circle cx="123" cy="92" r="12" fill="#188038"/><circle cx="196" cy="92" r="12" fill="#fff" stroke="#1A73E8" stroke-width="3"/><circle cx="270" cy="92" r="12" fill="#fff" stroke="#DADCE0" stroke-width="3"/><path d="M45 92l4 4 7-8M118 92l4 4 7-8" stroke="#fff" stroke-width="2.4" fill="none"/><path d="M123 74V40" stroke="#1A73E8" stroke-width="2.5"/><path d="M123 40h30l-7 8 7 8h-30z" fill="#1A73E8"/><path d="M160 112l10 10-8 4 12 14" stroke="#D93025" stroke-width="2.5" fill="none"/></svg>`,
+  mount(stage, ctx){
+    const S = ["Read invoice_q3.pdf","Read contract_v2.pdf","Read receipts_oct.pdf","Draft summary report"];
+    const DUR = 1700;
+    stage.innerHTML = `
+      <div class="controls" style="margin-top:0">
+        <button class="btn primary" data-act="start">${ICON.play}Start</button>
+        <button class="btn danger noicon" data-act="crash" disabled>Crash now</button>
+        <button class="btn" data-act="resume" disabled>${ICON.replay}<span>Resume from checkpoint</span></button>
+        <label class="switch"><input type="checkbox" checked> Checkpointing</label>
+      </div>
+      <div class="ckstats" style="margin:0 0 12px"><span>Steps completed: <b class="s-done">0/4</b></span><span>Work redone after crash: <b class="s-lost">0.0 s</b></span></div>
+      <div class="ck">
+        <div class="task"><div class="task-h">Agent task<small>Review 3 documents, then draft a report</small></div>
+          ${S.map((s,i) => `<div class="srow" data-i="${i}"><span class="ic"></span><span>${s}</span><span class="lbl"></span><span class="pb"><i></i></span></div>`).join("")}
+          <div class="crash" role="status"><span>Process crashed</span><small>Everything held in memory is gone.</small></div>
+        </div>
+        <div class="state"><div class="state-h"><b>Saved state</b><span class="saved">Checkpoint saved</span></div><pre></pre></div>
+      </div>`;
+    const $ = s => stage.querySelector(s);
+    const rows = [...stage.querySelectorAll(".srow")], pre = $("pre"), stateBox = $(".state"), savedTag = $(".saved"), crashEl = $(".crash");
+    const bStart = $('[data-act="start"]'), bCrash = $('[data-act="crash"]'), bResume = $('[data-act="resume"]'), sw = $(".switch input");
+    let status, prog, label, saved, ever, lost, mode = "idle";
+    function init(){ status = S.map(() => "pending"); prog = S.map(() => 0); label = S.map(() => ""); saved = null; ever = new Set(); lost = 0; }
+    function render(){
+      rows.forEach((row, i) => {
+        row.className = "srow " + status[i];
+        row.querySelector(".pb i").style.width = (prog[i] * 100) + "%";
+        const l = row.querySelector(".lbl"); l.className = "lbl " + label[i]; l.textContent = label[i] === "restored" ? "restored" : label[i] === "redo" ? "redone" : "";
+      });
+      if (!sw.checked) pre.innerHTML = '<span class="c">// Checkpointing is off.\n// Progress lives only in memory.</span>';
+      else if (!saved) pre.innerHTML = '<span class="c">// Nothing saved yet.</span>';
+      else pre.textContent = JSON.stringify(saved, null, 2);
+      $(".s-done").textContent = status.filter(s => s === "done").length + "/4";
+      $(".s-lost").textContent = lost.toFixed(1) + " s";
+      bStart.disabled = mode === "running";
+      bStart.lastChild.textContent = mode === "idle" ? "Start" : "Restart";
+      bCrash.disabled = mode !== "running";
+      bResume.disabled = mode !== "crashed";
+      bResume.lastChild.textContent = sw.checked ? "Resume from checkpoint" : "Restart from beginning";
+      sw.disabled = mode === "running" || mode === "crashed";
+    }
+    async function runFrom(k0, r){
+      mode = "running"; render();
+      for (let k = k0; k < S.length; k++){
+        status[k] = "running"; if (ever.has(k)) label[k] = "redo"; render();
+        for (let t = 0; t < DUR; t += 50){ await ctx.wait(50, r); prog[k] = t / DUR; rows[k].querySelector(".pb i").style.width = (prog[k] * 100) + "%"; }
+        prog[k] = 1; status[k] = "done";
+        if (ever.has(k)) lost += DUR / 1000;
+        ever.add(k);
+        if (sw.checked){
+          saved = {task:"review-and-report", completed:S.slice(0, k + 1).map(s => s.replace(/^(Read|Draft) /, "")), next_step: k + 2 <= S.length ? k + 2 : null, saved_after_step: k + 1};
+          stateBox.classList.remove("flash"); void stateBox.offsetWidth; stateBox.classList.add("flash");
+          savedTag.classList.add("on"); setTimeout(() => savedTag.classList.remove("on"), 1100);
+        }
+        render();
+        await ctx.wait(250, r);
+      }
+      mode = "finished"; render();
+    }
+    ctx.on(bStart, "click", () => { const r = ctx.newRun(); crashEl.classList.remove("on"); init(); guard(runFrom(0, r)); });
+    ctx.on(bCrash, "click", () => {
+      ctx.newRun(); mode = "crashed";
+      status = S.map(() => "pending"); prog = S.map(() => 0); label = S.map(() => "");
+      crashEl.classList.add("on"); render();
+    });
+    ctx.on(bResume, "click", () => {
+      const r = ctx.newRun(); crashEl.classList.remove("on");
+      let from = 0;
+      if (saved){ from = saved.saved_after_step; for (let i = 0; i < from; i++){ status[i] = "done"; prog[i] = 1; label[i] = "restored"; } }
+      guard(runFrom(from, r));
+    });
+    ctx.on(sw, "change", () => { init(); mode = "idle"; render(); });
+    init(); render();
+  }
+};
+
+/* ---------- Feed ---------- */
+const feed = document.getElementById("feed"), q = document.getElementById("q"), clearBtn = document.getElementById("clear"), chipsEl = document.getElementById("chips"), countEl = document.getElementById("count");
+let filter = "all";
+const norm = s => s.toLowerCase().normalize("NFKD").replace(/[̀-ͯ]/g, "");
+function hl(text, query){
+  if (!query) return esc(text);
+  const i = norm(text).indexOf(query);
+  if (i < 0) return esc(text);
+  return esc(text.slice(0, i)) + "<mark>" + esc(text.slice(i, i + query.length)) + "</mark>" + esc(text.slice(i + query.length));
+}
+function cardHTML(t, query, ess){
+  const s = secOf(t.id), a = ANIM[t.id];
+  const num = ess ? `<span class="ess-n">${ess}</span>` : "";
+  if (a) return `<a class="card big" href="#/term/${t.id}" data-id="${t.id}">
+      <div class="thumb">${a.thumb}<span class="badge">${ICON.play}Interactive</span></div>
+      <div class="card-body"><div class="kicker"><span class="dot" style="background:${s.c};width:6px;height:6px;border-radius:50%"></span>${pad(t.id)} · ${s.name}</div>
+      <h3>${num}${hl(t.name, query)}</h3><p>${hl(t.def, query)}</p>
+      <div class="meta">${levelOf(t.id)}</div><span class="more">Try the demo<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></span></div></a>`;
+  return `<a class="card" href="#/term/${t.id}" data-id="${t.id}">
+      <div class="card-body"><h3>${num}${hl(t.name, query)}</h3><p>${hl(t.def, query)}</p>${vzHTML(t.id)}<span class="more">Learn more<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></span></div></a>`;
+}
+
+/* ---------- Card animations (src/viz.js): mount when visible, pause when not ---------- */
+const vzIO = "IntersectionObserver" in window ? new IntersectionObserver(entries => {
+  for (const e of entries){
+    let svg = e.target.firstElementChild;
+    if (e.isIntersecting && !svg){
+      svg = VIZ.make(+e.target.dataset.vz); if (!svg) continue;
+      const box = e.target, big = box.classList.contains("big"), capEl = box.nextElementSibling;
+      svg._onDone = () => box.classList.add("done"); box.append(svg);
+      if (capEl?.classList.contains("vz-cap")) capEl.textContent = svg.dataset.cap || "";
+      if (big) svg.setAttribute("aria-label", ALT[+box.dataset.vz] || ""); else svg.setAttribute("aria-hidden", "true");
+      box.insertAdjacentHTML("beforeend", '<span class="replay" role="button" tabindex="0" aria-label="Replay animation"></span>');
+      if (REDUCE){ svg._tl.time((svg._tl.labels.hold ?? 0) + .3).pause(); svg._done = true; box.classList.add("done"); continue; }
+      // Term page: a still first frame, then play after a short reading pause.
+      if (big){ svg._tl.time(.01).pause(); setTimeout(() => { if (svg.isConnected && !svg._done) svg._tl.play(); }, 300); continue; }
+    }
+    if (!svg || svg._done) continue;
+    e.isIntersecting ? svg._tl.play() : svg._tl.pause();
+  }
+}, {rootMargin:"120px"}) : null;
+function killViz(root){ root.querySelectorAll(".vz svg").forEach(svg => svg._tl?.kill()); }
+// The small replay button replays an animation; anywhere else on a card opens the term page.
+document.addEventListener("click", e => {
+  if (e.target.closest("[data-replay]")){
+    const box = art.querySelector(".vz.big"), svg = box?.querySelector("svg");
+    if (svg){ svg._done = false; box.classList.remove("done"); if (REDUCE){ svg._tl.time((svg._tl.labels.hold ?? 0) + .3).pause(); box.classList.add("done"); } else svg._tl.restart(); }
+    return;
+  }
+  const btn = e.target.closest(".replay"); if (!btn) return;
+  e.preventDefault(); e.stopPropagation();
+  const box = btn.closest(".vz"), svg = box.querySelector("svg"); if (!svg || REDUCE) return;
+  svg._done = false; box.classList.remove("done"); svg._tl.restart();
+}, true);
+document.addEventListener("keydown", e => {
+  const btn = e.target.closest?.(".replay"); if (!btn || (e.key !== "Enter" && e.key !== " ")) return;
+  e.preventDefault(); e.stopPropagation(); btn.click();
+}, true);
+function mountViz(root){ root.querySelectorAll(".vz").forEach(el => vzIO ? vzIO.observe(el) : 0); }
+const vzHTML = (id, big) => VIZ.has(id) ? `<div class="vz${big ? " big" : ""}" data-vz="${id}"></div><p class="vz-cap"${big ? "" : ' aria-hidden="true"'}></p>` : "";
+function renderChips(){
+  const all = [{key:"all", name:"All", n:100}, {key:"core", name:"New here? 10 essentials", n:CORE.length}, {key:"interactive", name:"Interactive", n:Object.keys(ANIM).length}, ...SECTIONS.map(s => ({key:s.key, name:s.chip || s.name, n:s.to - s.from + 1}))];
+  chipsEl.innerHTML = all.map(c => `<button class="fchip" data-k="${c.key}" aria-pressed="${c.key === filter}">${c.name} <span class="n">${c.n}</span></button>`).join("");
+}
+function renderFeed(){
+  const query = norm(q.value.trim());
+  clearBtn.hidden = !query;
+  let list = TERMS;
+  // Typing searches all 100 terms, whatever chip is selected.
+  if (query) list = searchTerms(query);
+  else if (filter === "interactive") list = list.filter(t => ANIM[t.id]);
+  else if (filter === "core") list = CORE.map(id => BY_ID.get(id));
+  else if (filter !== "all"){ const s = SECTIONS.find(s => s.key === filter); list = list.filter(t => t.id >= s.from && t.id <= s.to); }
+  let html = "";
+  if (query && /^(jas+on|jsno?n)$/.test(query)) html += `<div class="ess-bar">Did you mean <b>JSON</b>? Showing JSON results.</div>`;
+  if (query && filter !== "all") html += `<div class="ess-bar">Searching all 100 terms, not just the selected topic. <button type="button" data-k="all">Clear the topic</button></div>`;
+  if (!query && filter === "core") html += `<div class="ess-bar"><span>These 10 build on each other, from the broad idea of AI to answers grounded in your own documents. Open them in order.</span><button type="button" data-k="all">Back to all terms</button></div>`;
+  if (!list.length){
+    html += `<div class="empty">No terms match “${esc(q.value.trim())}”. Try everyday words like “chatbot”, “privacy”, “cost” or “my files”.</div>`;
+  } else if (!query && filter !== "interactive" && filter !== "core"){
+    let last = null;
+    for (const t of list){
+      const s = secOf(t.id);
+      if (s !== last){ html += `<div class="sec-h"><h2>${s.name}</h2><span>${s.from}-${s.to} · ${levelOf(s.from)}</span></div>`; last = s; }
+      html += cardHTML(t, "");
+    }
+  } else html += list.map(t => cardHTML(t, query, !query && filter === "core" ? CORE.indexOf(t.id) + 1 : 0)).join("");
+  killViz(feed);
+  feed.innerHTML = html;
+  mountViz(feed);
+  countEl.textContent = query ? `${list.length} ${list.length === 1 ? "term matches" : "terms match"} “${q.value.trim()}”` : filter !== "all" ? `${list.length} of 100 terms` : "";
+}
+// Ranking: exact name > name prefix > alias > acronym or partial alias > word in name > definition.
+// Common beginner phrases with a curated lead order (an exact term name still ranks first).
+const INTENT = {"chatgpt":[9,17,7,8], "chat gpt":[9,17,7,8], "chatbot":[9,17,7,8], "chat bot":[9,17,7,8], "privacy":[100,99,76,92], "security":[99,100,76,65],
+  "cost":[33,32,31,24,13], "cheaper":[33,32,31,24,13], "ai remembers":[13,92,91], "forgetting":[13,92,91], "ai lies":[25,26], "made up answer":[25,26], "fabricated":[25,26],
+  "my files":[42,43,26], "company policy":[42,43,26], "documents":[42,43,26], "connect apps":[68,52,53], "connect to excel":[68,52,53], "agents":[57,56,82,58], "jason":[50,49], "json":[50,49]};
+function searchTerms(query){
+  const words = s => norm(s).replace(/[^a-z0-9.]+/g, " ").trim();
+  const qq = words(query);
+  if (!qq) return [];
+  const lead = INTENT[qq] || [];
+  const score = t => {
+    const n = words(t.name), al = (ALIASES[t.id] || []).map(words), ac = words(ACRONYM[t.id] || "");
+    if (n === qq || n.replace(/ [(].*$/, "") === qq) return 100;
+    if (lead.includes(t.id)) return 95 - lead.indexOf(t.id);
+    if (n.startsWith(qq)) return 80;
+    const nc = n.replace(/ [(].*$/, "").replace(/ /g, ""), qc = qq.replace(/ /g, "");
+    if (nc.startsWith(qc) || (qc.length > 4 && qc.startsWith(nc))) return 75;
+    if (al.includes(qq)) return 70;
+    if ((ac && ac.includes(qq)) || al.some(a => a.includes(qq) || (qq.length > 3 && a.length > 3 && qq.includes(a)))) return 60;
+    if (n.includes(qq)) return 50;
+    if (words(t.def).includes(qq)) return 30;
+    return 0;
+  };
+  return TERMS.map(t => [t, score(t)]).filter(x => x[1]).sort((a, b) => b[1] - a[1] || a[0].id - b[0].id).map(x => x[0]);
+}
+feed.addEventListener("click", e => {
+  if (!e.target.closest(".ess-bar [data-k]")) return;
+  filter = "all"; q.value = ""; renderChips(); renderFeed();
+});
+chipsEl.addEventListener("click", e => {
+  const b = e.target.closest(".fchip"); if (!b) return;
+  filter = b.dataset.k; renderChips(); renderFeed();
+  b.scrollIntoView({inline:"nearest", block:"nearest"});
+});
+q.addEventListener("input", renderFeed);
+clearBtn.addEventListener("click", () => { q.value = ""; renderFeed(); q.focus(); });
+addEventListener("keydown", e => {
+  if (e.key === "/" && document.activeElement !== q && !document.body.classList.contains("sheet-open")){ e.preventDefault(); q.focus(); }
+});
+const topEl = document.getElementById("top"), brandEl = topEl.querySelector(".brand");
+// Fixed header: content starts below it; the title row slides away on scroll down and returns on scroll up.
+function sizeTop(){ document.body.style.paddingTop = topEl.offsetHeight + "px"; }
+addEventListener("resize", sizeTop); sizeTop(); document.fonts?.ready.then(sizeTop);
+// Direction is measured from where the scroll last turned, so slow or smooth scrolling still counts.
+let lastY = 0, dir = 0, turnY = 0;
+addEventListener("scroll", () => {
+  const y = scrollY, d = y - lastY;
+  topEl.classList.toggle("scrolled", y > 4);
+  if (d > 0 && dir !== 1){ dir = 1; turnY = lastY; }
+  else if (d < 0 && dir !== -1){ dir = -1; turnY = lastY; }
+  if (y < 140 || (dir === -1 && turnY - y > 24)) topEl.style.transform = "";
+  else if (dir === 1 && y - turnY > 24) topEl.style.transform = `translateY(-${brandEl.offsetHeight + 12}px)`;
+  lastY = y;
+}, {passive:true});
+
+/* ---------- Detail sheet + routing ---------- */
+const sheet = document.getElementById("sheet"), art = document.getElementById("art"), scroller = document.getElementById("sheet-scroll");
+const pos = document.getElementById("pos"), prevBtn = document.getElementById("prev"), nextBtn = document.getElementById("next");
+let ctx = null, currentId = null, pushed = false, returnFocus = null;
+function relatedFor(t){
+  if (RELATED[t.id]) return RELATED[t.id].filter(r => BY_ID.has(r) && r !== t.id);
+  if (ANIM[t.id]) return ANIM[t.id].related;
+  const s = secOf(t.id);
+  return TERMS.filter(x => x.id !== t.id && x.id >= s.from && x.id <= s.to).sort((a, b) => Math.abs(a.id - t.id) - Math.abs(b.id - t.id)).slice(0, 4).map(x => x.id);
+}
+function renderSheet(id){
+  const t = BY_ID.get(id), s = secOf(id), a = ANIM[id];
+  if (ctx) ctx.destroy();
+  ctx = null;
+  const prev = BY_ID.get(id - 1), next = BY_ID.get(id + 1);
+  killViz(art);
+  art.innerHTML = `
+    <div class="kicker"><span style="background:${s.c};width:6px;height:6px;border-radius:50%;display:inline-block"></span>${s.name} · ${levelOf(id)}</div>
+    <h2 id="sheet-title">${esc(t.name)}</h2>
+    ${ACRONYM[id] && !norm(t.name).includes(norm(ACRONYM[id])) ? `<p class="acro">${esc(ACRONYM[id])}</p>` : ""}
+    <p class="lead">${esc(t.def)}</p>
+    ${a ? `<div class="stage" role="region" aria-label="Interactive demonstration"></div>
+           <p class="notice"><b>What to notice.</b> ${esc(a.notice)}</p>
+           <h3>In practice</h3><p class="body">${esc(a.example)}</p>`
+        : `${vzHTML(id, true)}<div class="vz-ctl"><button type="button" data-replay><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8"/></svg>Replay</button></div><h3>Explanation</h3><p class="body">${esc(VIZ.explain(id))}</p>`}
+    ${WHY[id] ? `<div class="why"><p><b>Why you'd care.</b> ${esc(WHY[id][0])}</p>${WHY[id][1] ? `<p><b>Ask your team:</b> ${esc(WHY[id][1])}</p>` : ""}</div>` : ""}
+    ${COMPARE[id] && BY_ID.has(COMPARE[id][0]) ? `<div class="cmp"><p><b>Not the same as <a href="#/term/${COMPARE[id][0]}" data-nav>${esc(BY_ID.get(COMPARE[id][0]).name)}</a>.</b> ${esc(COMPARE[id][1])}</p></div>` : ""}
+    <h3>Related terms</h3>
+    <div class="rel">${relatedFor(t).map(r => `<a href="#/term/${r}" data-nav><span class="n">${pad(r)}</span>${esc(BY_ID.get(r).name)}</a>`).join("")}</div>
+    <nav class="pager" aria-label="Previous and next term">
+      ${prev ? `<a href="#/term/${prev.id}" data-nav><span>Previous</span><b>${esc(prev.name)}</b></a>` : "<span></span>"}
+      ${next ? `<a class="next" href="#/term/${next.id}" data-nav><span>Next</span><b>${esc(next.name)}</b></a>` : "<span></span>"}
+    </nav>
+    <div class="credit"><span>AI Basics for Beginners</span><span>Made by <a href="https://www.linkedin.com/in/jatindinesh" target="_blank" rel="noopener">Jatin Dinesh</a></span></div>`;
+  pos.textContent = `${pad(id)} / 100`;
+  prevBtn.disabled = !prev; nextBtn.disabled = !next;
+  scroller.scrollTop = 0;
+  if (a){ ctx = makeCtx(); a.mount(art.querySelector(".stage"), ctx); }
+  mountViz(art);
+  currentId = id;
+  document.title = `${t.name} · AI Basics for Beginners`;
+}
+function openSheet(id){
+  if (!BY_ID.has(id)) return closeSheetUI();
+  const wasOpen = document.body.classList.contains("sheet-open");
+  if (wasOpen && id === currentId) return;
+  if (!wasOpen) returnFocus = document.activeElement;
+  renderSheet(id);
+  if (!wasOpen){
+    document.body.style.overflow = "hidden";
+    document.body.classList.add("sheet-open");
+    document.querySelector("main").inert = true; topEl.inert = true;
+    document.getElementById("close").focus({preventScroll:true});
+  }
+}
+function closeSheetUI(){
+  if (!document.body.classList.contains("sheet-open")) return;
+  document.body.classList.remove("sheet-open");
+  document.body.style.overflow = "";
+  document.querySelector("main").inert = false; topEl.inert = false;
+  if (ctx){ ctx.destroy(); ctx = null; }
+  currentId = null; pushed = false;
+  document.title = "AI Basics for Beginners";
+  const card = feed.querySelector(`[data-id="${returnFocusId}"]`);
+  (card || returnFocus)?.focus?.({preventScroll:false});
+}
+let returnFocusId = null;
+function route(){
+  const m = location.hash.match(/^#\/term\/(\d+)$/);
+  if (m){ returnFocusId = returnFocusId ?? +m[1]; openSheet(+m[1]); }
+  else { closeSheetUI(); returnFocusId = null; }
+}
+// The UI never depends on the URL changing: some file viewers block history writes.
+const setUrl = (fn, ...args) => { try { history[fn](null, "", ...args); return true; } catch { return false; } };
+function goTo(id){ if (!BY_ID.has(id)) return; setUrl("replaceState", "#/term/" + id); openSheet(id); }
+function close(){
+  if (pushed && history.length > 1){ history.back(); setTimeout(() => { closeSheetUI(); returnFocusId = null; }, 60); }
+  else { setUrl("replaceState", location.pathname + location.search); closeSheetUI(); returnFocusId = null; }
+}
+feed.addEventListener("click", e => {
+  const a = e.target.closest("a.card"); if (!a || e.metaKey || e.ctrlKey) return;
+  e.preventDefault(); returnFocusId = +a.dataset.id;
+  pushed = setUrl("pushState", "#/term/" + a.dataset.id);
+  openSheet(+a.dataset.id);
+});
+addEventListener("popstate", route);
+art.addEventListener("click", e => {
+  const a = e.target.closest("a[data-nav]"); if (!a) return;
+  e.preventDefault(); goTo(+a.getAttribute("href").split("/").pop());
+});
+document.getElementById("close").addEventListener("click", close);
+document.getElementById("scrim").addEventListener("click", close);
+prevBtn.addEventListener("click", () => goTo(currentId - 1));
+nextBtn.addEventListener("click", () => goTo(currentId + 1));
+addEventListener("keydown", e => {
+  if (!document.body.classList.contains("sheet-open")) return;
+  if (e.key === "Escape") close();
+  const typing = !!document.activeElement?.closest?.(".stage, [role=radiogroup], .seg, input, textarea");
+  if (!typing && e.key === "ArrowLeft" && document.activeElement?.type !== "range") goTo(currentId - 1);
+  if (!typing && e.key === "ArrowRight" && document.activeElement?.type !== "range") goTo(currentId + 1);
+});
+addEventListener("hashchange", route);
+
+const AVATAR = "/*__AVATAR__*/";
+document.querySelectorAll("[data-av]").forEach(el => {
+  if (AVATAR){ const img = new Image(); img.src = AVATAR; img.alt = "Jatin Dinesh"; el.append(img); }
+  else el.textContent = "JD";
+});
+renderChips(); renderFeed(); route();
+</script>
+</body>
+</html>

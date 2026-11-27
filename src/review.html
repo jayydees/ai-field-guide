@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stripe Review</title>
+<style>/*__FONTS__*/
+body{margin:0;font:13px Roboto,system-ui,sans-serif;color:#202124;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px;padding:10px}
+.c{border:1px solid #E8EAED;border-radius:10px;padding:6px 8px}
+.c b{font-weight:500}.c span{color:#80868B;font:11px "Roboto Mono",monospace;margin-right:6px}
+.c svg{display:block;width:100%;height:auto;background:#F8F9FA;border-radius:8px;margin-top:4px}
+</style></head><body>
+<div class="grid" id="g"></div>
+<script>/*__GSAP__*/</script>
+<script>const ICONS = /*__ICONS__*/{};</script>
+<script>/*__VIZ__*/</script>
+<script>
+const TERMS = /*__TERMS__*/[];
+const g = document.getElementById("g");
+for (const t of TERMS){ if (!VIZ.has(t.id)) continue;
+  const c = document.createElement("div"); c.className = "c"; c.dataset.id = t.id;
+  c.innerHTML = `<span>${String(t.id).padStart(3, "0")}</span><b>${t.name}</b>`;
+  const s = VIZ.make(t.id); if (!s) continue; c.append(s); g.append(c);
+}
+// Seek every timeline to a fraction of its first loop (0..1).
+window.seekAll = f => document.querySelectorAll(".c svg").forEach(s => s._tl.pause().time(s._tl.duration() * f));
+window.playAll = () => document.querySelectorAll(".c svg").forEach(s => s._tl.play());
+// Audit: visible shapes that leave the scene frame, sampled across the loop.
+window.audit = (steps = 24) => {
+  const bad = {};
+  const vis = el => { let o = 1; for (let e = el; e && e.tagName !== "svg"; e = e.parentNode){ const cs = getComputedStyle(e); o *= parseFloat(cs.opacity); if (cs.display === "none") return 0; } return o; };
+  document.querySelectorAll(".c svg").forEach(s => {
+    const id = s.parentNode.dataset.id, tl = s._tl, R = s.getBoundingClientRect(), k = R.width / s.viewBox.baseVal.width;
+    for (let i = 0; i <= steps; i++){
+      tl.pause().time(tl.duration() * i / steps);
+      s.querySelectorAll("rect,circle,text,path,line,use").forEach(el => {
+        if (el.closest("defs") || vis(el) < .05) return;
+        const r = el.getBoundingClientRect(); if (!r.width && !r.height) return;
+        const out = Math.max(R.left - r.left, r.right - R.right, R.top - r.top, r.bottom - R.bottom) / k;
+        if (out > 1.5){ const key = el.tagName + (el.textContent ? ":" + el.textContent.slice(0, 18) : ""); (bad[id] = bad[id] || {})[key] = Math.max(Math.round(out), (bad[id] || {})[key] || 0); }
+      });
+    }
+    tl.pause().time(0);
+  });
+  return bad;
+};
+// Text-on-text collisions at the hold point of each animation.
+window.collide = () => {
+  const out = {};
+  document.querySelectorAll(".c svg").forEach(s => {
+    const tl = s._tl, found = new Set();
+    const vis = el => { let o = 1; for (let e = el; e && e.tagName !== "svg"; e = e.parentNode) o *= parseFloat(getComputedStyle(e).opacity); return o; };
+    for (const f of [.2, .4, .6, .8, "hold"]){
+      tl.pause().time(f === "hold" ? (tl.labels.hold ?? tl.duration() * .8) : tl.duration() * f);
+      const ts = [...s.querySelectorAll("text")].filter(t => t.textContent.trim() && vis(t) > .3).map(t => [t, t.getBoundingClientRect()]);
+      for (let i = 0; i < ts.length; i++) for (let j = i + 1; j < ts.length; j++){
+        const a = ts[i][1], b = ts[j][1];
+        const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left), oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+        if (ox > 2 && oy > 3) found.add(ts[i][0].textContent.slice(0, 14) + " × " + ts[j][0].textContent.slice(0, 14));
+      }
+    }
+    if (found.size) out[s.parentNode.dataset.id] = [...found];
+  });
+  return out;
+};
+playAll();
+</script></body></html>
