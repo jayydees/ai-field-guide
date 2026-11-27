@@ -4,6 +4,27 @@ A single HTML file that explains 100 AI terms with a short definition and a smal
 
 **Download:** [`dist/AI-Field-Guide-v3.1.html`](dist/AI-Field-Guide-v3.1.html) (about 700 KB). Save the file and open it. Nothing needs installing and nothing is fetched from the internet.
 
+## Preview
+
+Captured on a 390 x 844 phone screen. Search a term, open it, and the animation plays.
+
+<p align="center"><img src="screenshots/demo.gif" alt="Phone screen recording: searching for hallucination, then the hallucination, RAG and token term pages playing their animations" width="300"></p>
+
+A sharper version of the same recording is in [`screenshots/demo.mp4`](screenshots/demo.mp4).
+
+<table>
+  <tr>
+    <td align="center"><img src="screenshots/1-home.png" width="190"><br>Home: search, topics, one animated card per term</td>
+    <td align="center"><img src="screenshots/2-search.png" width="190"><br>Search for "hallucination"</td>
+    <td align="center"><img src="screenshots/3-term-hallucination.png" width="190"><br>Term page: animation, explanation, why you would care</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="screenshots/4-demo-rag.png" width="190"><br>Interactive demo: RAG with retrieval on or off</td>
+    <td align="center"><img src="screenshots/5-term-token.png" width="190"><br>Token: how a word gets split</td>
+    <td></td>
+  </tr>
+</table>
+
 ## Who it is for
 
 Beginners and non-technical teams who keep hearing words like RAG, token, hallucination or agent and want a plain explanation. I use it in AI training sessions. The examples avoid industry, currency and country specifics so the same file works for any audience.
